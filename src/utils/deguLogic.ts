@@ -124,7 +124,17 @@ export function containsForbiddenBrandTerms(text: string): boolean {
   return /\barch\b|pearos/i.test(text);
 }
 
-export type PageRoute = 'overview' | 'marketplace' | 'about' | 'requirements' | 'download';
+export type PageRoute =
+  | 'overview'
+  | 'marketplace'
+  | 'blog'
+  | 'blog-release-26-12'
+  | 'blog-how-to-install'
+  | 'blog-palestine'
+  | 'communities'
+  | 'about'
+  | 'requirements'
+  | 'download';
 
 function getRuntimeBasePath(): string {
   const envBase =
@@ -145,6 +155,16 @@ export function getPageFromPath(pathname: string, basePath = getRuntimeBasePath(
   switch (normalized) {
     case '/marketplace':
       return 'marketplace';
+    case '/blog':
+      return 'blog';
+    case '/blog/release/26.12':
+      return 'blog-release-26-12';
+    case '/blog/how-to-install':
+      return 'blog-how-to-install';
+    case '/blog/palestine':
+      return 'blog-palestine';
+    case '/communities':
+      return 'communities';
     case '/about':
       return 'about';
     case '/requirements':
@@ -161,6 +181,16 @@ export function getPathForPage(page: PageRoute, basePath = getRuntimeBasePath())
   switch (page) {
     case 'marketplace':
       return `${cleanBase}/marketplace`;
+    case 'blog':
+      return `${cleanBase}/blog`;
+    case 'blog-release-26-12':
+      return `${cleanBase}/blog/release/26.12`;
+    case 'blog-how-to-install':
+      return `${cleanBase}/blog/how-to-install`;
+    case 'blog-palestine':
+      return `${cleanBase}/blog/palestine`;
+    case 'communities':
+      return `${cleanBase}/communities`;
     case 'about':
       return `${cleanBase}/about`;
     case 'requirements':

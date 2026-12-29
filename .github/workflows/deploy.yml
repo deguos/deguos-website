@@ -44,7 +44,7 @@ jobs:
           touch dist/.nojekyll
           if [ -f CNAME ]; then cp CNAME dist/CNAME; fi
           cp dist/index.html dist/404.html
-          for route in marketplace about requirements download; do
+          for route in marketplace blog blog/release/26.12 blog/how-to-install blog/palestine communities about requirements download; do
             mkdir -p "dist/${route}"
             cp dist/index.html "dist/${route}/index.html"
           done

@@ -1,12 +1,14 @@
 import { ArrowRight, Layers } from 'lucide-react';
 import { useState } from 'react';
 import { CAPABILITIES, PERFORMANCE_METRICS, SHOWCASE_SCENES } from '../data/deguData';
+import { getPathForPage } from '../utils/deguLogic';
 
 interface HeroOverviewProps {
   onNavigateDownload: () => void;
+  onNavigateBlogRelease: () => void;
 }
 
-export function HeroOverview({ onNavigateDownload }: HeroOverviewProps) {
+export function HeroOverview({ onNavigateDownload, onNavigateBlogRelease }: HeroOverviewProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
   const activeScene = SHOWCASE_SCENES[0];
@@ -21,7 +23,17 @@ export function HeroOverview({ onNavigateDownload }: HeroOverviewProps) {
       <div className="relative mx-auto max-w-6xl px-6 pt-12 pb-16 lg:pt-16 lg:pb-20">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-medium tracking-wide text-blue-400">
-            DeguOS 26.12 Release · Wayland Native · Immutable Core
+            DeguOS 26.12 Release ·{' '}
+            <a
+              href={getPathForPage('blog-release-26-12')}
+              onClick={(e) => {
+                e.preventDefault();
+                onNavigateBlogRelease();
+              }}
+              className="underline decoration-blue-400/50 underline-offset-4 hover:text-blue-300 hover:decoration-blue-300 transition-colors"
+            >
+              READMORE
+            </a>
           </p>
 
           <h1
@@ -32,12 +44,12 @@ export function HeroOverview({ onNavigateDownload }: HeroOverviewProps) {
               textWrap: 'balance',
             }}
           >
-            Speed, refined for every desktop.
+            Freemium, fast and secure operating system.
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            DeguOS pairs a zero-tear Vulkan compositor with an immutable system foundation so apps
-            launch instantaneously, batteries last longer, and updates never break your workflow.
+            DeguOS gives you a fast, clutter-free desktop where apps open right away and updates
+            never slow you down.
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
@@ -89,11 +101,11 @@ export function HeroOverview({ onNavigateDownload }: HeroOverviewProps) {
         <div className="mt-20">
           <div className="max-w-2xl">
             <h2 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              Engineered for immediate response
+              Made for everyday speed and real people
             </h2>
             <p className="mt-3 text-base text-slate-400">
-              Every layer from kernel scheduling to window compositing is tuned to eliminate
-              micro-stutters and background overhead.
+              Switch from heavy systems or fussy setups to a desktop that feels effortless from your
+              very first boot.
             </p>
           </div>
 

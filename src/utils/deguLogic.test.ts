@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import {
   ABOUT_PRINCIPLES,
   CAPABILITIES,
+  COMMUNITY_CHANNELS,
+  COMMUNITY_GROUPS,
   DOWNLOAD_MIRRORS,
   HARDWARE_SUPPORT,
   MARKETPLACE_APPS,
@@ -10,6 +12,20 @@ import {
   PERFORMANCE_METRICS,
   SHOWCASE_SCENES,
 } from '../data/deguData';
+import {
+  BLOG_POSTS,
+  CALAMARES_INSTALL_STEPS,
+  DEGUOS_ALL_BENEFITS,
+  DEGUOS_COMPARISON_ROWS,
+  INSTALL_FAQS,
+  INSTALL_QUICK_ANSWER,
+  INSTALL_USB_TOOLS,
+  KDE_PLASMA_FIGURES,
+  PALESTINE_STATEMENT,
+  POST_INSTALL_CHECKLIST,
+  RELEASE_FAQS,
+  RELEASE_QUICK_ANSWER,
+} from '../data/blogData';
 import {
   buildBundleSummary,
   buildManifestText,
@@ -81,6 +97,16 @@ test('getPageFromPath and getPathForPage map clean URLs deterministically', () =
   assert.equal(getPageFromPath('/'), 'overview');
   assert.equal(getPageFromPath('/marketplace'), 'marketplace');
   assert.equal(getPageFromPath('/marketplace/'), 'marketplace');
+  assert.equal(getPageFromPath('/blog'), 'blog');
+  assert.equal(getPageFromPath('/blog/'), 'blog');
+  assert.equal(getPageFromPath('/blog/release/26.12'), 'blog-release-26-12');
+  assert.equal(getPageFromPath('/blog/release/26.12/'), 'blog-release-26-12');
+  assert.equal(getPageFromPath('/blog/how-to-install'), 'blog-how-to-install');
+  assert.equal(getPageFromPath('/blog/how-to-install/'), 'blog-how-to-install');
+  assert.equal(getPageFromPath('/blog/palestine'), 'blog-palestine');
+  assert.equal(getPageFromPath('/blog/palestine/'), 'blog-palestine');
+  assert.equal(getPageFromPath('/communities'), 'communities');
+  assert.equal(getPageFromPath('/communities/'), 'communities');
   assert.equal(getPageFromPath('/about'), 'about');
   assert.equal(getPageFromPath('/requirements'), 'requirements');
   assert.equal(getPageFromPath('/requirements/'), 'requirements');
@@ -89,14 +115,28 @@ test('getPageFromPath and getPathForPage map clean URLs deterministically', () =
 
   assert.equal(getPathForPage('overview'), '/');
   assert.equal(getPathForPage('marketplace'), '/marketplace');
+  assert.equal(getPathForPage('blog'), '/blog');
+  assert.equal(getPathForPage('blog-release-26-12'), '/blog/release/26.12');
+  assert.equal(getPathForPage('blog-how-to-install'), '/blog/how-to-install');
+  assert.equal(getPathForPage('blog-palestine'), '/blog/palestine');
+  assert.equal(getPathForPage('communities'), '/communities');
   assert.equal(getPathForPage('about'), '/about');
   assert.equal(getPathForPage('requirements'), '/requirements');
   assert.equal(getPathForPage('download'), '/download');
 
   assert.equal(getPageFromPath('/deguos/', '/deguos'), 'overview');
   assert.equal(getPageFromPath('/deguos/marketplace', '/deguos'), 'marketplace');
+  assert.equal(getPageFromPath('/deguos/blog', '/deguos'), 'blog');
+  assert.equal(getPageFromPath('/deguos/blog/release/26.12', '/deguos'), 'blog-release-26-12');
+  assert.equal(getPageFromPath('/deguos/blog/how-to-install', '/deguos'), 'blog-how-to-install');
+  assert.equal(getPageFromPath('/deguos/blog/palestine', '/deguos'), 'blog-palestine');
+  assert.equal(getPageFromPath('/deguos/communities', '/deguos'), 'communities');
   assert.equal(getPageFromPath('/deguos/requirements/', '/deguos'), 'requirements');
   assert.equal(getPathForPage('overview', '/deguos'), '/deguos/');
+  assert.equal(getPathForPage('blog-release-26-12', '/deguos'), '/deguos/blog/release/26.12');
+  assert.equal(getPathForPage('blog-how-to-install', '/deguos'), '/deguos/blog/how-to-install');
+  assert.equal(getPathForPage('blog-palestine', '/deguos'), '/deguos/blog/palestine');
+  assert.equal(getPathForPage('communities', '/deguos'), '/deguos/communities');
   assert.equal(getPathForPage('download', '/deguos'), '/deguos/download');
 });
 
@@ -105,11 +145,25 @@ test('DeguOS data contains zero forbidden brand terms', () => {
     SHOWCASE_SCENES,
     PERFORMANCE_METRICS,
     CAPABILITIES,
+    COMMUNITY_CHANNELS,
+    COMMUNITY_GROUPS,
     MARKETPLACE_APPS,
     OS_EDITIONS,
     DOWNLOAD_MIRRORS,
     ABOUT_PRINCIPLES,
     HARDWARE_SUPPORT,
+    BLOG_POSTS,
+    RELEASE_QUICK_ANSWER,
+    DEGUOS_ALL_BENEFITS,
+    KDE_PLASMA_FIGURES,
+    DEGUOS_COMPARISON_ROWS,
+    RELEASE_FAQS,
+    INSTALL_QUICK_ANSWER,
+    INSTALL_USB_TOOLS,
+    CALAMARES_INSTALL_STEPS,
+    POST_INSTALL_CHECKLIST,
+    INSTALL_FAQS,
+    PALESTINE_STATEMENT,
   });
   assert.equal(containsForbiddenBrandTerms(serialized), false);
 });

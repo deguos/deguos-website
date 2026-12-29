@@ -23,6 +23,9 @@ export function Footer({ onNavigate }: FooterProps) {
             [
               { id: 'overview', label: 'Overview' },
               { id: 'marketplace', label: 'Marketplace' },
+              { id: 'blog', label: 'Blog' },
+              { id: 'blog-how-to-install', label: 'Installation' },
+              { id: 'communities', label: 'Communities' },
               { id: 'about', label: 'About' },
               { id: 'requirements', label: 'Requirements' },
               { id: 'download', label: 'Download' },

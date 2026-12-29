@@ -57,8 +57,8 @@ export const SHOWCASE_SCENES: ShowcaseScene[] = [
     id: 'workspace',
     label: 'Desktop Workspace',
     caption: 'Hardware-accelerated glass compositor with floating dock and instant window tiling.',
-    imageSrc: '/src/assets/images/desktop-workspace.jpg',
-    imageAlt: 'DeguOS Desktop Workspace running on a frameless aluminum studio display',
+    imageSrc: '/src/assets/images/kde-plasma-desktop.png',
+    imageAlt: 'Real KDE Plasma 6 Breeze Dark desktop running Dolphin and System Settings',
   },
   {
     id: 'developer',
@@ -86,34 +86,34 @@ export const PERFORMANCE_METRICS = [
 export const CAPABILITIES = [
   {
     index: '01',
-    title: 'Zero-Tear Wayland Compositor',
+    title: 'Speed Without the Heavy Weight',
     summary:
-      'Built from scratch in Rust and Vulkan-backed shaders for locked 120 Hz+ frame pacing, crisp fractional HiDPI scaling, and instant workspace switching without dropped frames.',
-    metric: '0.8 ms frame budget',
+      'Windows works well for everyday tasks, yet it often feels heavy and slowed down by background clutter. DeguOS keeps things light so apps open quickly and your computer stays fast.',
+    metric: 'Light & fast',
     wide: true,
   },
   {
     index: '02',
-    title: 'Immutable Core & Atomic Rollbacks',
+    title: 'A Distro That Actually Fits You',
     summary:
-      'Every system update lands in an isolated snapshot. Reboot into a verified state in seconds, or roll back cleanly if a driver change misbehaves.',
-    metric: '100% atomic updates',
+      'Tried other Linux distros that felt confusing or built for someone else? DeguOS pairs Debian 13 reliability with a clean KDE Plasma desktop that simply works.',
+    metric: 'Ready out of the box',
     wide: false,
   },
   {
     index: '03',
-    title: 'Unified Driver Stack',
+    title: 'Use DeguOS With Any Flavour',
     summary:
-      'Ships with signed GPU acceleration, Wi-Fi 7 firmware, Thunderbolt docks, and calibrated display profiles ready immediately after first boot.',
-    metric: 'Zero manual setup',
+      'Pick the setup that matches your routine—whether you want a full workstation, a creative studio, or a minimal base—and customize your desktop without fighting defaults.',
+    metric: 'Your way, any flavour',
     wide: false,
   },
   {
     index: '04',
-    title: 'Adaptive Energy Governor',
+    title: 'Clear Official Documentation',
     summary:
-      'Dynamic scheduler tuning drops background wakeups by 62% during idle reading and video playback, extending portable battery endurance without throttling burst builds.',
-    metric: '+38% laptop runtime',
+      'No more hunting through messy forum threads for basic answers. Follow straightforward official documentation for installation, drivers, safe updates, and everyday tips.',
+    metric: 'Step-by-step guides',
     wide: true,
   },
 ];
@@ -358,4 +358,90 @@ export const SYSTEM_REQUIREMENTS: RequirementTier[] = [
     highlighted: true,
   },
 ];
+
+export interface CommunityChannel {
+  id: 'asani' | 'socioon' | 'facebook' | 'youtube' | 'instagram';
+  name: string;
+  platformType: string;
+  handle: string;
+  url: string;
+  description: string;
+}
+
+export const COMMUNITY_CHANNELS: CommunityChannel[] = [
+  {
+    id: 'asani',
+    name: 'Asani',
+    platformType: 'Community Network',
+    handle: '@deguos',
+    url: 'https://asani.pk/profile/deguos',
+    description:
+      'Follow official DeguOS updates, desktop showcases, and discussions with community members on Asani.',
+  },
+  {
+    id: 'socioon',
+    name: 'Socioon',
+    platformType: 'Social Community',
+    handle: 'DeguOS Official',
+    url: 'https://socioon.com/user-profile/6178',
+    description:
+      'Connect with fellow DeguOS users, ask setup questions, and share tips across our Socioon profile.',
+  },
+  {
+    id: 'facebook',
+    name: 'Facebook',
+    platformType: 'Official Page',
+    handle: 'facebook.com/deguos',
+    url: 'https://www.facebook.com/deguos',
+    description:
+      'Join release announcements, ISO mirror news, and community help threads on the official DeguOS Facebook page.',
+  },
+  {
+    id: 'youtube',
+    name: 'YouTube',
+    platformType: 'Video & Walkthroughs',
+    handle: '@deguosofficial',
+    url: 'https://www.youtube.com/deguosofficial',
+    description:
+      'Watch KDE Plasma customization guides, step-by-step installation walkthroughs, and release previews.',
+  },
+  {
+    id: 'instagram',
+    name: 'Instagram',
+    platformType: 'Visual Updates',
+    handle: '@deguosofficial',
+    url: 'https://www.instagram.com/deguosofficial',
+    description:
+      'See visual desktop setups, flavour highlights, and quick DeguOS 26.12 news straight from the team.',
+  },
+];
+
+export interface CommunityGroup {
+  id: 'islamic' | 'khilafitical-uik' | 'technological-uin-min';
+  title: string;
+  description: string;
+}
+
+export const COMMUNITY_GROUPS: CommunityGroup[] = [
+  {
+    id: 'islamic',
+    title: 'Islamic communities',
+    description:
+      'Connect with Islamic learning circles, faith-centered discussions, and shared community spaces.',
+  },
+  {
+    id: 'khilafitical-uik',
+    title: 'Khilafitical/UIK communities',
+    description:
+      'Explore Khilafitical and UIK community discussions, updates, and collective initiatives.',
+  },
+  {
+    id: 'technological-uin-min',
+    title: 'Technological/Technical/UIN/MIN communities',
+    description:
+      'Collaborate across technological, technical, UIN, and MIN groups covering software, systems, and innovation.',
+  },
+];
+
+
 
