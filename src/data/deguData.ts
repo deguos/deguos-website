@@ -401,7 +401,7 @@ export const COMMUNITY_CHANNELS: CommunityChannel[] = [
     name: 'YouTube',
     platformType: 'Video & Walkthroughs',
     handle: '@deguosofficial',
-    url: 'https://www.youtube.com/deguosofficial',
+    url: 'http://youtube.com/@deguosofficial',
     description:
       'Watch KDE Plasma customization guides, step-by-step installation walkthroughs, and release previews.',
   },

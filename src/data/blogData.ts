@@ -508,7 +508,7 @@ export const PALESTINE_STATEMENT = {
     },
     {
       heading: 'Free Access for Palestine & Worldwide Communities',
-      body: 'Users in Palestine and across all countries around the world receive full, unthrottled access to every DeguOS 26.12 edition (Workstation, Creator Studio, and Minimal Core), SHA-256 verified ISO mirrors, curated Marketplace packages, and complete official documentation—at zero cost and with zero telemetry.',
+      body: 'Users in Palestine and across all countries around the world receive full, unthrottled access to DeguOS 26.12, curated Marketplace packages, and complete official documentation—at zero cost and with zero telemetry.',
     },
     {
       heading: 'Commitment to Human Dignity & Open Computing',

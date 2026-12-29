@@ -83,17 +83,16 @@ export function CommunitiesSection({ onNavigate }: CommunitiesSectionProps) {
           })}
         </div>
 
-        <div className="mt-14 space-y-8 border-t border-white/10 pt-12">
+        <div className="mt-14 space-y-20 border-t border-white/10 pt-16 pb-8 sm:space-y-24">
           {COMMUNITY_GROUPS.map((group) => (
             <section
               key={group.id}
               id={`community-${group.id}`}
               aria-labelledby={`community-heading-${group.id}`}
-              className="rounded-2xl border border-white/10 bg-[#0D1018] p-6 sm:p-7"
             >
               <h2
                 id={`community-heading-${group.id}`}
-                className="font-display text-xl font-semibold tracking-tight sm:text-2xl lg:text-3xl break-words"
+                className="font-display text-3xl font-semibold tracking-tight sm:text-4xl lg:text-5xl break-words"
               >
                 <span className="inline-block max-w-full break-words bg-gradient-to-r from-green-300 via-emerald-400 to-teal-300 bg-clip-text pr-1 italic leading-tight tracking-wide text-transparent">
                   {group.title}

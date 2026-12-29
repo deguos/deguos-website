@@ -2,9 +2,21 @@ import { useId } from 'react';
 
 interface DeguLogoProps {
   className?: string;
+  monochrome?: boolean;
 }
 
-export function DeguLogo({ className = 'w-9 h-9' }: DeguLogoProps) {
+const FACETS = [
+  { rotate: 0, outer: '#1D62DD', inner: '#164EBB' },
+  { rotate: 45, outer: '#17B6ED', inner: '#1297D3' },
+  { rotate: 90, outer: '#36D6C7', inner: '#2BB9B2' },
+  { rotate: 135, outer: '#2EC97E', inner: '#28AA6D' },
+  { rotate: 180, outer: '#9CD85E', inner: '#84BE4F' },
+  { rotate: 225, outer: '#FCC94E', inner: '#F3AE3E' },
+  { rotate: 270, outer: '#FC825F', inner: '#EF6351' },
+  { rotate: 315, outer: '#E42A6F', inner: '#C91A5E' },
+];
+
+export function DeguLogo({ className = 'w-9 h-9', monochrome = false }: DeguLogoProps) {
   const uid = useId();
   const outerId = `${uid}-outer-facet`;
   const innerId = `${uid}-inner-facet`;
@@ -27,38 +39,16 @@ export function DeguLogo({ className = 'w-9 h-9' }: DeguLogoProps) {
         />
       </defs>
       <g transform="translate(500, 500)">
-        <g>
-          <use href={`#${outerId}`} fill="#1D62DD" />
-          <use href={`#${innerId}`} fill="#164EBB" />
-        </g>
-        <g transform="rotate(45)">
-          <use href={`#${outerId}`} fill="#17B6ED" />
-          <use href={`#${innerId}`} fill="#1297D3" />
-        </g>
-        <g transform="rotate(90)">
-          <use href={`#${outerId}`} fill="#36D6C7" />
-          <use href={`#${innerId}`} fill="#2BB9B2" />
-        </g>
-        <g transform="rotate(135)">
-          <use href={`#${outerId}`} fill="#2EC97E" />
-          <use href={`#${innerId}`} fill="#28AA6D" />
-        </g>
-        <g transform="rotate(180)">
-          <use href={`#${outerId}`} fill="#9CD85E" />
-          <use href={`#${innerId}`} fill="#84BE4F" />
-        </g>
-        <g transform="rotate(225)">
-          <use href={`#${outerId}`} fill="#FCC94E" />
-          <use href={`#${innerId}`} fill="#F3AE3E" />
-        </g>
-        <g transform="rotate(270)">
-          <use href={`#${outerId}`} fill="#FC825F" />
-          <use href={`#${innerId}`} fill="#EF6351" />
-        </g>
-        <g transform="rotate(315)">
-          <use href={`#${outerId}`} fill="#E42A6F" />
-          <use href={`#${innerId}`} fill="#C91A5E" />
-        </g>
+        {FACETS.map(({ rotate, outer, inner }) => (
+          <g key={rotate} transform={rotate === 0 ? undefined : `rotate(${rotate})`}>
+            <use href={`#${outerId}`} fill={monochrome ? 'currentColor' : outer} />
+            <use
+              href={`#${innerId}`}
+              fill={monochrome ? 'currentColor' : inner}
+              fillOpacity={monochrome ? 0.65 : undefined}
+            />
+          </g>
+        ))}
       </g>
     </svg>
   );
