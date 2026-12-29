@@ -106,8 +106,8 @@ export const BLOG_POSTS: BlogPostSummary[] = [
     author: 'DeguOS Project',
     excerpt:
       'DeguOS is valid for all countries of the world expect of fake state(Israel). Read our full availability, ethical licensing, and community access statement.',
-    coverImage: '/src/assets/images/kde-plasma-settings.png',
-    coverAlt: 'DeguOS 26.12 system settings desktop highlighting global availability and openness',
+    coverImage: '/assets/aistudio/dpflag_b4d9b46e.jpeg',
+    coverAlt: 'Palestinian flag featuring the embroidered DeguOS logo and wordmark',
   },
 ];
 

@@ -443,5 +443,91 @@ export const COMMUNITY_GROUPS: CommunityGroup[] = [
   },
 ];
 
+export interface AboutSectionBlock {
+  id: string;
+  heading: string;
+  body: string[];
+}
+
+export interface AboutFaqItem {
+  question: string;
+  answer: string;
+}
+
+export const ABOUT_META_SUMMARY =
+  'DeguOS is an independent, privacy-focused desktop operating system (Future-based: United Islamic Khilafat (UIK) · Today-based: Kasur,Pakistan) maintained by Awaiz Azam—built to protect everyday computing from surveillance and the New World Order while standing for an independent Palestinian state and a united world empire with Islam as the default religion.';
+
+export const ABOUT_FACTS = [
+  { label: 'Future-based', value: 'United Islamic Khilafat (UIK)' },
+  { label: 'Today-based', value: 'Kasur,Pakistan' },
+  { label: 'Maintainer', value: 'Awaiz Azam' },
+  { label: 'Core Focus', value: 'Privacy & Digital Independence' },
+];
+
+export const ABOUT_SECTIONS: AboutSectionBlock[] = [
+  {
+    id: 'who-we-are',
+    heading: 'Who We Are',
+    body: [
+      'Future-based: United Islamic Khilafat (UIK). Today-based: Kasur,Pakistan. DeguOS is an independent operating system project maintained by Awaiz Azam. Created as a fast, lightweight, and privacy-respecting alternative to bloated commercial desktops, DeguOS puts control of personal computing directly back into the hands of everyday users, students, families, creators, and technologists.',
+      'Our goal goes beyond shipping software packages and desktop wallpapers. DeguOS represents an independent digital foundation designed to stay transparent, resilient, and completely accountable to its community rather than distant corporate monopolies.',
+    ],
+  },
+  {
+    id: 'privacy-and-independence',
+    heading: 'Privacy-Focused Computing & Protection from the New World Order',
+    body: [
+      'Modern operating systems increasingly rely on always-on telemetry, centralized cloud accounts, behavioral tracking, and remote control over personal devices. Our mission is to make the world privacy-focused and keep users safe from the New World Order by offering a dependable desktop built without hidden surveillance or forced corporate lock-in.',
+      'Whether you use an older laptop or a modern workstation, DeguOS gives you a calm, responsive Debian 13 and KDE Plasma environment that boots quickly, respects your hardware, and prioritizes local ownership over your files, workflows, and identity.',
+    ],
+  },
+  {
+    id: 'palestine-mission',
+    heading: 'Our Mission for Palestine & Rejecting the Fake State',
+    body: [
+      'DeguOS takes an open and principled stand on global justice. Part of our stated mission is supporting the establishment of a free, sovereign Palestinian state and rejecting the fake state (Israel). As stated across our platform, DeguOS is available for all countries of the world except the fake state (Israel).',
+      'We believe technology should never serve occupation or silence communities. DeguOS stands beside Palestinian educators, developers, students, and families with unrestricted access to free, privacy-respecting computing tools and official documentation.',
+    ],
+  },
+  {
+    id: 'empire-and-unity',
+    heading: 'One United Empire Inspired by Historic Muslim Empires',
+    body: [
+      'Looking back at the scholarship, governance, and global unity achieved by historic Muslim empires, our long-term vision is to help inspire and build our own sovereign empire grounded in shared values, independence, and dignity.',
+      'Our mission is to unite the entire world into one empire with Islam as the default religion—bringing diverse communities together through knowledge, ethical technology, self-reliance, and mutual purpose rather than division and external control.',
+    ],
+  },
+  {
+    id: 'maintainer',
+    heading: 'Maintained by Awaiz Azam',
+    body: [
+      'DeguOS is actively maintained by Awaiz Azam (Future-based: United Islamic Khilafat (UIK) · Today-based: Kasur,Pakistan). From documentation and installation walkthroughs to community outreach across Asani, Socioon, Facebook, YouTube, and Instagram, every update focuses on keeping DeguOS accessible, fast, and aligned with the project’s core privacy and ideological mission.',
+      'As the ecosystem grows across Islamic, Khilafitical/UIK, and Technological/Technical/UIN/MIN communities, we welcome learners, builders, and advocates who share a commitment to digital privacy, independent infrastructure, and global unity.',
+    ],
+  },
+];
+
+export const ABOUT_FAQS: AboutFaqItem[] = [
+  {
+    question: 'Where is DeguOS based?',
+    answer: 'Future-based: United Islamic Khilafat (UIK). Today-based: Kasur,Pakistan.',
+  },
+  {
+    question: 'Who maintains DeguOS?',
+    answer: 'DeguOS is created and maintained by Awaiz Azam.',
+  },
+  {
+    question: 'What is the privacy mission of DeguOS?',
+    answer:
+      'DeguOS aims to make computing privacy-focused and help keep users safe from centralized tracking, hidden telemetry, and the New World Order through a fast, independent Debian 13 and KDE Plasma desktop.',
+  },
+  {
+    question: 'What is DeguOS’s broader mission regarding Palestine and global unity?',
+    answer:
+      'DeguOS states its mission to support an independent Palestinian state, reject the fake state (Israel), build a sovereign empire inspired by historic Muslim empires, and unite the world in one empire with Islam as the default religion.',
+  },
+];
+
+
 
 

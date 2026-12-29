@@ -16,6 +16,7 @@ import {
   RELEASE_FAQS,
   RELEASE_QUICK_ANSWER,
 } from './data/blogData';
+import { ABOUT_FAQS, ABOUT_META_SUMMARY } from './data/deguData';
 import { getPageFromPath, getPathForPage, toggleBundleApp } from './utils/deguLogic';
 
 const BUNDLE_STORAGE_KEY = 'deguos_bundle_ids';
@@ -64,10 +65,10 @@ const PAGE_META: Record<SectionId, { title: string; description: string; ogType:
     ogType: 'website',
   },
   about: {
-    title: 'About — DeguOS 26.12',
+    title: 'About DeguOS — United Islamic Khilafat (UIK) & Kasur,Pakistan | Awaiz Azam',
     description:
-      'Learn about the engineering principles, immutable core, and hardware support behind DeguOS 26.12.',
-    ogType: 'website',
+      'About DeguOS — Future-based: United Islamic Khilafat (UIK), Today-based: Kasur,Pakistan. Maintained by Awaiz Azam with a privacy-focused mission against the New World Order, support for Palestine, and vision for global unity.',
+    ogType: 'article',
   },
   requirements: {
     title: 'System Requirements — DeguOS 26.12',
@@ -199,6 +200,46 @@ export default function App() {
           {
             '@type': 'FAQPage',
             mainEntity: INSTALL_FAQS.map((faq) => ({
+              '@type': 'Question',
+              name: faq.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.answer,
+              },
+            })),
+          },
+        ],
+      });
+      if (!existingRouteJsonLd) {
+        document.head.appendChild(script);
+      }
+    } else if (activePage === 'about') {
+      const script = existingRouteJsonLd ?? document.createElement('script');
+      script.id = 'route-jsonld';
+      script.setAttribute('type', 'application/ld+json');
+      script.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'AboutPage',
+            name: meta.title,
+            description: ABOUT_META_SUMMARY,
+            url: currentUrl,
+            mainEntity: {
+              '@type': 'Organization',
+              name: 'DeguOS',
+              founder: { '@type': 'Person', name: 'Awaiz Azam' },
+              address: {
+                '@type': 'PostalAddress',
+                addressLocality: 'Kasur',
+                addressRegion: 'Punjab',
+                addressCountry: 'PK',
+              },
+            },
+          },
+          {
+            '@type': 'FAQPage',
+            mainEntity: ABOUT_FAQS.map((faq) => ({
               '@type': 'Question',
               name: faq.question,
               acceptedAnswer: {

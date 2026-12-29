@@ -708,6 +708,14 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
               </p>
             </header>
 
+            <figure className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-[#0D1018]">
+              <img
+                src="/assets/aistudio/dpflag_b4d9b46e.jpeg"
+                alt="Palestinian flag featuring the embroidered DeguOS logo and wordmark"
+                className="block h-auto w-full object-cover"
+              />
+            </figure>
+
             <aside
               aria-label="Official Notice"
               className="mt-8 rounded-2xl border border-blue-500/25 bg-blue-500/10 p-6"
