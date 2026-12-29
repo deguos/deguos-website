@@ -1,0 +1,6 @@
+{
+  "name": "DeguOS",
+  "description": "DeguOS is a modern, ultra-fast desktop operating system crafted for instant responsiveness, clean design, and hardware precision.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

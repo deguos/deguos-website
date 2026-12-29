@@ -1,0 +1,361 @@
+export type AppCategory = 'All' | 'Productivity' | 'Developer' | 'Creative' | 'Utilities';
+
+export interface MarketplaceApp {
+  id: string;
+  name: string;
+  tagline: string;
+  description: string;
+  category: Exclude<AppCategory, 'All'>;
+  version: string;
+  sizeMB: number;
+  license: string;
+  command: string;
+  sha256: string;
+  maintainer: string;
+  featured?: boolean;
+}
+
+export type EditionId = 'workstation' | 'studio' | 'minimal';
+export type TargetId = 'x86_64' | 'arm64';
+export type MirrorId = 'global' | 'na' | 'eu' | 'ap';
+
+export interface OsEdition {
+  id: EditionId;
+  name: string;
+  shortLabel: string;
+  summary: string;
+  baseSizeGB: number;
+  kernel: string;
+  desktopEnvironment: string;
+  includedHighlights: string[];
+}
+
+export interface TargetPlatform {
+  id: TargetId;
+  label: string;
+  sublabel: string;
+  sizeMultiplier: number;
+}
+
+export interface DownloadMirror {
+  id: MirrorId;
+  label: string;
+  region: string;
+  bandwidth: string;
+}
+
+export interface ShowcaseScene {
+  id: string;
+  label: string;
+  caption: string;
+  imageSrc: string;
+  imageAlt: string;
+}
+
+export const SHOWCASE_SCENES: ShowcaseScene[] = [
+  {
+    id: 'workspace',
+    label: 'Desktop Workspace',
+    caption: 'Hardware-accelerated glass compositor with floating dock and instant window tiling.',
+    imageSrc: '/src/assets/images/hero_deguos_desktop_1798510737431.jpg',
+    imageAlt: 'DeguOS Desktop Workspace running on a frameless aluminum studio display',
+  },
+  {
+    id: 'developer',
+    label: 'Developer Shell',
+    caption: 'Sub-millisecond terminal rendering, native container runtime, and clean typography.',
+    imageSrc: '/src/assets/images/deguos_laptop_studio_1798510737769.jpg',
+    imageAlt: 'DeguOS Developer Shell running on a matte-graphite aluminum laptop',
+  },
+  {
+    id: 'creator',
+    label: 'Creator Studio',
+    caption: 'Low-latency PipeWire audio graph and calibrated P3 color pipeline out of the box.',
+    imageSrc: '/src/assets/images/deguos_creator_workstation_1798510738592.jpg',
+    imageAlt: 'DeguOS Creator Studio audio timeline running on a matte workstation monitor',
+  },
+];
+
+export const PERFORMANCE_METRICS = [
+  { label: 'Cold Boot to Desktop', value: '5-15 s', detail: 'NVMe UEFI direct stage' },
+  { label: 'Idle System Memory', value: '800-999 MB', detail: 'Full Wayland session' },
+  { label: 'Compositor Frame Pacing', value: '0.8 ms', detail: '120 Hz zero-tear pipeline' },
+  { label: 'Storage(NVMe)', value: '25 GB', detail: 'Full desktop · Zero bloat footprint' },
+];
+
+export const CAPABILITIES = [
+  {
+    index: '01',
+    title: 'Zero-Tear Wayland Compositor',
+    summary:
+      'Built from scratch in Rust and Vulkan-backed shaders for locked 120 Hz+ frame pacing, crisp fractional HiDPI scaling, and instant workspace switching without dropped frames.',
+    metric: '0.8 ms frame budget',
+    wide: true,
+  },
+  {
+    index: '02',
+    title: 'Immutable Core & Atomic Rollbacks',
+    summary:
+      'Every system update lands in an isolated snapshot. Reboot into a verified state in seconds, or roll back cleanly if a driver change misbehaves.',
+    metric: '100% atomic updates',
+    wide: false,
+  },
+  {
+    index: '03',
+    title: 'Unified Driver Stack',
+    summary:
+      'Ships with signed GPU acceleration, Wi-Fi 7 firmware, Thunderbolt docks, and calibrated display profiles ready immediately after first boot.',
+    metric: 'Zero manual setup',
+    wide: false,
+  },
+  {
+    index: '04',
+    title: 'Adaptive Energy Governor',
+    summary:
+      'Dynamic scheduler tuning drops background wakeups by 62% during idle reading and video playback, extending portable battery endurance without throttling burst builds.',
+    metric: '+38% laptop runtime',
+    wide: true,
+  },
+];
+
+export const MARKETPLACE_CATEGORIES: AppCategory[] = [
+  'All',
+  'Productivity',
+  'Developer',
+  'Creative',
+  'Utilities',
+];
+
+export const MARKETPLACE_APPS: MarketplaceApp[] = [
+  {
+    id: 'kestrel-code',
+    name: 'Kestrel Code',
+    tagline: 'GPU-rendered multi-cursor editor with native LSP routing',
+    description:
+      'Starts in under 45 ms on large monorepos. Includes built-in tree-sitter highlighting, integrated split terminals, and zero-overhead Git diff inspection.',
+    category: 'Developer',
+    version: '4.2.1',
+    sizeMB: 68,
+    license: 'MIT',
+    command: 'degu install kestrel-code',
+    sha256: '8f4c19d2b07e53a14c99e62f70a1b84d3c5e9021a7b4f6e8d2c1093a4b5f6e7d',
+    maintainer: 'Degu Core Team',
+    featured: true,
+  },
+  {
+    id: 'degu-studio',
+    name: 'Degu Studio',
+    tagline: 'Real-time 4K non-linear video & timeline compositor',
+    description:
+      'Hardware-accelerated VA-API and Vulkan video editor built for crisp scrubbing across multi-track ProRes and AV1 timelines without proxy transcoding.',
+    category: 'Creative',
+    version: '2.8.0',
+    sizeMB: 142,
+    license: 'GPL-3.0',
+    command: 'degu install degu-studio',
+    sha256: '3a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b',
+    maintainer: 'Degu Media Lab',
+    featured: true,
+  },
+  {
+    id: 'chrono-shell',
+    name: 'Chrono Terminal',
+    tagline: 'Ligature-ready Vulkan terminal with persistent mux tabs',
+    description:
+      'Ultra-low-latency terminal emulator featuring subpixel font rendering, zero-flicker scrollback buffers, and native SSH session restoration.',
+    category: 'Developer',
+    version: '3.1.4',
+    sizeMB: 18,
+    license: 'Apache-2.0',
+    command: 'degu install chrono-shell',
+    sha256: 'c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5',
+    maintainer: 'Nordic Systems',
+  },
+  {
+    id: 'prism-audio',
+    name: 'Prism Audio',
+    tagline: 'Bit-perfect PipeWire studio mixer and mastering rack',
+    description:
+      'Route virtual instruments, USB interfaces, and spatial headphone EQ curves with deterministic sub-2 ms buffer scheduling.',
+    category: 'Creative',
+    version: '1.9.2',
+    sizeMB: 54,
+    license: 'MIT',
+    command: 'degu install prism-audio',
+    sha256: '5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f',
+    maintainer: 'Degu Media Lab',
+  },
+  {
+    id: 'lumen-browser',
+    name: 'Lumen Browser',
+    tagline: 'Sandboxed, telemetry-free web engine with vertical tabs',
+    description:
+      'Stripped of background telemetry beacons and ad trackers. Features hardware-decoded video playback, strict per-site container isolation, and keyboard command palette.',
+    category: 'Productivity',
+    version: '14.0.3',
+    sizeMB: 112,
+    license: 'MPL-2.0',
+    command: 'degu install lumen-browser',
+    sha256: '9b0c1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c',
+    maintainer: 'Lumen Project',
+    featured: true,
+  },
+  {
+    id: 'vectoria',
+    name: 'Vectoria',
+    tagline: 'Precision Bézier illustration & UI layout workbench',
+    description:
+      'GPU-accelerated vector canvas supporting multi-page design tokens, SVG boolean geometry, and live CSS export.',
+    category: 'Creative',
+    version: '2.4.0',
+    sizeMB: 86,
+    license: 'GPL-3.0',
+    command: 'degu install vectoria',
+    sha256: '1d2e3f4a5b6c7d8e9f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e',
+    maintainer: 'Studio Kinetix',
+  },
+  {
+    id: 'vault-sync',
+    name: 'Vault Sync',
+    tagline: 'End-to-end encrypted local notes and peer folder sync',
+    description:
+      'Keep markdown journals, project specs, and credentials encrypted on disk with zero-knowledge LAN or private-node synchronization.',
+    category: 'Productivity',
+    version: '3.5.0',
+    sizeMB: 29,
+    license: 'MIT',
+    command: 'degu install vault-sync',
+    sha256: '7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b',
+    maintainer: 'Degu Core Team',
+  },
+  {
+    id: 'pulse-bench',
+    name: 'SysMon Inspector',
+    tagline: 'Real-time kernel profiler, thermals, and NVMe health monitor',
+    description:
+      'Inspect per-core power draw, GPU shader utilization, fan curves, and S.M.A.R.T. wear counters in an unobtrusive glass utility.',
+    category: 'Utilities',
+    version: '1.6.8',
+    sizeMB: 14,
+    license: 'MIT',
+    command: 'degu install pulse-bench',
+    sha256: '2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a',
+    maintainer: 'Degu Core Team',
+  },
+];
+
+export const OS_EDITIONS: OsEdition[] = [
+  {
+    id: 'workstation',
+    name: 'DeguOS Workstation',
+    shortLabel: 'Workstation',
+    summary: 'Complete daily-driver desktop with the Degu Glass shell, Lumen Browser, and hardware driver suite.',
+    baseSizeGB: 1.84,
+    kernel: 'Linux 6.14 LTS-Degu',
+    desktopEnvironment: 'Degu Shell 26.12 (Wayland)',
+    includedHighlights: ['Degu Glass Compositor', 'Lumen Browser & Vault Sync', 'Signed GPU & Wi-Fi 7 Drivers'],
+  },
+  {
+    id: 'studio',
+    name: 'DeguOS Creator Studio',
+    shortLabel: 'Creator Studio',
+    summary: 'Pre-tuned low-latency audio kernel with Degu Studio, Prism Audio, Vectoria, and calibrated ICC profiles.',
+    baseSizeGB: 2.62,
+    kernel: 'Linux 6.14 Low-Latency',
+    desktopEnvironment: 'Degu Shell 26.12 Studio',
+    includedHighlights: ['Real-Time PipeWire Graph', 'Degu Studio + Vectoria Suite', '10-bit P3 Color Calibration'],
+  },
+  {
+    id: 'minimal',
+    name: 'DeguOS Minimal Core',
+    shortLabel: 'Minimal Core',
+    summary: 'Streamlined immutable base image with net-installer and container runtime for custom deployments.',
+    baseSizeGB: 0.92,
+    kernel: 'Linux 6.14 Hardened',
+    desktopEnvironment: 'Headless / Custom TTY',
+    includedHighlights: ['920 MB Net-Install ISO', 'Rootless Container Runtime', 'Declarative System Manifest'],
+  },
+];
+
+export const TARGET_PLATFORMS: TargetPlatform[] = [
+  {
+    id: 'x86_64',
+    label: 'x86_64',
+    sublabel: 'Intel & AMD 64-bit',
+    sizeMultiplier: 1.0,
+  },
+  {
+    id: 'arm64',
+    label: 'ARM64',
+    sublabel: 'Apple Silicon & Snapdragon',
+    sizeMultiplier: 0.94,
+  },
+];
+
+export const DOWNLOAD_MIRRORS: DownloadMirror[] = [
+  { id: 'global', label: 'Global CDN', region: 'Anycast Edge (Auto)', bandwidth: '10 Gbps' },
+  { id: 'na', label: 'North America', region: 'Ashburn, US-East', bandwidth: '40 Gbps' },
+  { id: 'eu', label: 'Europe', region: 'Frankfurt, DE', bandwidth: '40 Gbps' },
+  { id: 'ap', label: 'Asia-Pacific', region: 'Tokyo, JP', bandwidth: '25 Gbps' },
+];
+
+export const ABOUT_PRINCIPLES = [
+  {
+    title: 'Zero Background Telemetry',
+    description:
+      'No usage beacons, crash pings, or advertising identifiers ever leave your machine. Every network call is initiated explicitly by you.',
+  },
+  {
+    title: 'Reproducible System Images',
+    description:
+      'Each release is compiled deterministically from signed manifests, letting security teams verify bit-for-bit parity against public source.',
+  },
+  {
+    title: 'Instant Recovery Snapshots',
+    description:
+      'The root filesystem stays read-only while user workspaces live in encrypted subvolumes, keeping upgrades atomic and reversible.',
+  },
+  {
+    title: 'Modern Hardware First',
+    description:
+      'Engineered for NVMe Gen5 storage, high-refresh OLED panels, Thunderbolt 4 docks, and unified-memory silicon without legacy baggage.',
+  },
+];
+
+export const HARDWARE_SUPPORT = [
+  { family: 'Desktop & Tower Workstations', specs: 'AMD Ryzen 5000–9000, Intel Core 12th–15th Gen, Radeon & GeForce RTX' },
+  { family: 'Ultrabooks & Mobile Workstations', specs: 'HiDPI fractional scaling, Precision Trackpad gestures, S0ix deep sleep' },
+  { family: 'ARM64 Silicon', specs: 'Apple M1–M4 series (native display/audio) & Snapdragon X Elite laptops' },
+  { family: 'Minimum Requirements', specs: '2-core 64-bit CPU, 4 GB RAM (8 GB recommended), 20 GB NVMe/SSD storage' },
+];
+
+export interface RequirementTier {
+  tier: 'Minimum' | 'Maximum' | 'Recommended';
+  cpu: string;
+  ram: string;
+  storage: string;
+  highlighted?: boolean;
+}
+
+export const SYSTEM_REQUIREMENTS: RequirementTier[] = [
+  {
+    tier: 'Minimum',
+    cpu: '64-bit (amd64 / arm64)',
+    ram: '2 GB',
+    storage: '10 GB',
+  },
+  {
+    tier: 'Maximum',
+    cpu: 'Dual-core 64-bit',
+    ram: '4 GB',
+    storage: '25 GB',
+  },
+  {
+    tier: 'Recommended',
+    cpu: 'Quad-core 64-bit or newer',
+    ram: '8 GB+',
+    storage: '50 GB+ SSD / NVMe',
+    highlighted: true,
+  },
+];
+
