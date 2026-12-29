@@ -126,8 +126,22 @@ export function containsForbiddenBrandTerms(text: string): boolean {
 
 export type PageRoute = 'overview' | 'marketplace' | 'about' | 'requirements' | 'download';
 
-export function getPageFromPath(pathname: string): PageRoute {
-  const normalized = pathname.replace(/\/+$/, '') || '/';
+function getRuntimeBasePath(): string {
+  const envBase =
+    typeof import.meta !== 'undefined'
+      ? (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL
+      : undefined;
+  if (!envBase || envBase === '/') {
+    return '';
+  }
+  return `/${envBase.replace(/^\/+|\/+$/g, '')}`;
+}
+
+export function getPageFromPath(pathname: string, basePath = getRuntimeBasePath()): PageRoute {
+  const cleanBase = basePath.replace(/\/+$/, '');
+  const withoutBase =
+    cleanBase && pathname.startsWith(cleanBase) ? pathname.slice(cleanBase.length) : pathname;
+  const normalized = withoutBase.replace(/\/+$/, '') || '/';
   switch (normalized) {
     case '/marketplace':
       return 'marketplace';
@@ -142,17 +156,18 @@ export function getPageFromPath(pathname: string): PageRoute {
   }
 }
 
-export function getPathForPage(page: PageRoute): string {
+export function getPathForPage(page: PageRoute, basePath = getRuntimeBasePath()): string {
+  const cleanBase = basePath.replace(/\/+$/, '');
   switch (page) {
     case 'marketplace':
-      return '/marketplace';
+      return `${cleanBase}/marketplace`;
     case 'about':
-      return '/about';
+      return `${cleanBase}/about`;
     case 'requirements':
-      return '/requirements';
+      return `${cleanBase}/requirements`;
     case 'download':
-      return '/download';
+      return `${cleanBase}/download`;
     default:
-      return '/';
+      return cleanBase ? `${cleanBase}/` : '/';
   }
 }

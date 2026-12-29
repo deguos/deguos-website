@@ -92,6 +92,12 @@ test('getPageFromPath and getPathForPage map clean URLs deterministically', () =
   assert.equal(getPathForPage('about'), '/about');
   assert.equal(getPathForPage('requirements'), '/requirements');
   assert.equal(getPathForPage('download'), '/download');
+
+  assert.equal(getPageFromPath('/deguos/', '/deguos'), 'overview');
+  assert.equal(getPageFromPath('/deguos/marketplace', '/deguos'), 'marketplace');
+  assert.equal(getPageFromPath('/deguos/requirements/', '/deguos'), 'requirements');
+  assert.equal(getPathForPage('overview', '/deguos'), '/deguos/');
+  assert.equal(getPathForPage('download', '/deguos'), '/deguos/download');
 });
 
 test('DeguOS data contains zero forbidden brand terms', () => {

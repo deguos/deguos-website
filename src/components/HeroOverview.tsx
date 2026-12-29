@@ -56,7 +56,7 @@ export function HeroOverview({ onNavigateDownload }: HeroOverviewProps) {
           <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#10141F] aspect-[16/9]">
             {!imageFailed ? (
               <img
-                src={activeScene.imageSrc}
+                src={`${import.meta.env.BASE_URL}${activeScene.imageSrc.replace(/^\//, '')}`}
                 alt={activeScene.imageAlt}
                 referrerPolicy="no-referrer"
                 onError={() => setImageFailed(true)}
