@@ -1,42 +1,37 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000">
-  <title>Segmented Rainbow Ring Logo</title>
-  <defs>
-    <polygon id="outer-facet" points="-145.90,-260.64 -43.46,-299.71 43.46,-299.71 128.52,-151.27 114.84,-78.03 92.38,-141.50 20.12,-260.16"/>
-    <polygon id="inner-facet" points="-145.90,-260.64 20.12,-260.16 92.38,-141.50 114.84,-78.03 65.04,-123.93 0.00,-220.61"/>
-  </defs>
-  <g id="logo-mark" transform="translate(500, 500)">
-    <g id="segment-blue" transform="">
-      <use href="#outer-facet" fill="#1D62DD"/>
-      <use href="#inner-facet" fill="#164EBB"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="160 160 680 680">
+  <title>DeguOS Logo</title>
+  <g transform="translate(500, 500)">
+    <g>
+      <polygon points="-145.90,-260.64 -43.46,-299.71 43.46,-299.71 128.52,-151.27 114.84,-78.03 92.38,-141.50 20.12,-260.16" fill="#1D62DD"/>
+      <polygon points="-145.90,-260.64 20.12,-260.16 92.38,-141.50 114.84,-78.03 65.04,-123.93 0.00,-220.61" fill="#164EBB"/>
     </g>
-    <g id="segment-cyan" transform="rotate(45)">
-      <use href="#outer-facet" fill="#17B6ED"/>
-      <use href="#inner-facet" fill="#1297D3"/>
+    <g transform="rotate(45)">
+      <polygon points="-145.90,-260.64 -43.46,-299.71 43.46,-299.71 128.52,-151.27 114.84,-78.03 92.38,-141.50 20.12,-260.16" fill="#17B6ED"/>
+      <polygon points="-145.90,-260.64 20.12,-260.16 92.38,-141.50 114.84,-78.03 65.04,-123.93 0.00,-220.61" fill="#1297D3"/>
     </g>
-    <g id="segment-teal" transform="rotate(90)">
-      <use href="#outer-facet" fill="#36D6C7"/>
-      <use href="#inner-facet" fill="#2BB9B2"/>
+    <g transform="rotate(90)">
+      <polygon points="-145.90,-260.64 -43.46,-299.71 43.46,-299.71 128.52,-151.27 114.84,-78.03 92.38,-141.50 20.12,-260.16" fill="#36D6C7"/>
+      <polygon points="-145.90,-260.64 20.12,-260.16 92.38,-141.50 114.84,-78.03 65.04,-123.93 0.00,-220.61" fill="#2BB9B2"/>
     </g>
-    <g id="segment-green" transform="rotate(135)">
-      <use href="#outer-facet" fill="#2EC97E"/>
-      <use href="#inner-facet" fill="#28AA6D"/>
+    <g transform="rotate(135)">
+      <polygon points="-145.90,-260.64 -43.46,-299.71 43.46,-299.71 128.52,-151.27 114.84,-78.03 92.38,-141.50 20.12,-260.16" fill="#2EC97E"/>
+      <polygon points="-145.90,-260.64 20.12,-260.16 92.38,-141.50 114.84,-78.03 65.04,-123.93 0.00,-220.61" fill="#28AA6D"/>
     </g>
-    <g id="segment-lime" transform="rotate(180)">
-      <use href="#outer-facet" fill="#9CD85E"/>
-      <use href="#inner-facet" fill="#84BE4F"/>
+    <g transform="rotate(180)">
+      <polygon points="-145.90,-260.64 -43.46,-299.71 43.46,-299.71 128.52,-151.27 114.84,-78.03 92.38,-141.50 20.12,-260.16" fill="#9CD85E"/>
+      <polygon points="-145.90,-260.64 20.12,-260.16 92.38,-141.50 114.84,-78.03 65.04,-123.93 0.00,-220.61" fill="#84BE4F"/>
     </g>
-    <g id="segment-yellow" transform="rotate(225)">
-      <use href="#outer-facet" fill="#FCC94E"/>
-      <use href="#inner-facet" fill="#F3AE3E"/>
+    <g transform="rotate(225)">
+      <polygon points="-145.90,-260.64 -43.46,-299.71 43.46,-299.71 128.52,-151.27 114.84,-78.03 92.38,-141.50 20.12,-260.16" fill="#FCC94E"/>
+      <polygon points="-145.90,-260.64 20.12,-260.16 92.38,-141.50 114.84,-78.03 65.04,-123.93 0.00,-220.61" fill="#F3AE3E"/>
     </g>
-    <g id="segment-orange" transform="rotate(270)">
-      <use href="#outer-facet" fill="#FC825F"/>
-      <use href="#inner-facet" fill="#EF6351"/>
+    <g transform="rotate(270)">
+      <polygon points="-145.90,-260.64 -43.46,-299.71 43.46,-299.71 128.52,-151.27 114.84,-78.03 92.38,-141.50 20.12,-260.16" fill="#FC825F"/>
+      <polygon points="-145.90,-260.64 20.12,-260.16 92.38,-141.50 114.84,-78.03 65.04,-123.93 0.00,-220.61" fill="#EF6351"/>
     </g>
-    <g id="segment-pink" transform="rotate(315)">
-      <use href="#outer-facet" fill="#E42A6F"/>
-      <use href="#inner-facet" fill="#C91A5E"/>
+    <g transform="rotate(315)">
+      <polygon points="-145.90,-260.64 -43.46,-299.71 43.46,-299.71 128.52,-151.27 114.84,-78.03 92.38,-141.50 20.12,-260.16" fill="#E42A6F"/>
+      <polygon points="-145.90,-260.64 20.12,-260.16 92.38,-141.50 114.84,-78.03 65.04,-123.93 0.00,-220.61" fill="#C91A5E"/>
     </g>
   </g>
 </svg>
