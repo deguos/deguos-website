@@ -10,6 +10,34 @@ import { getPageFromPath, getPathForPage, toggleBundleApp } from './utils/deguLo
 
 const BUNDLE_STORAGE_KEY = 'deguos_bundle_ids';
 
+const PAGE_META: Record<SectionId, { title: string; description: string }> = {
+  overview: {
+    title: 'DeguOS — Freemium, fast and secure operating system.',
+    description:
+      'DeguOS is a Freemium, fast and secure operating system. crafted for instant responsiveness, clean design, and hardware precision.',
+  },
+  marketplace: {
+    title: 'Marketplace — DeguOS 26.12',
+    description:
+      'Browse verified native packages, developer tools, and creative suites built for DeguOS 26.12.',
+  },
+  about: {
+    title: 'About — DeguOS 26.12',
+    description:
+      'Learn about the engineering principles, immutable core, and hardware support behind DeguOS 26.12.',
+  },
+  requirements: {
+    title: 'System Requirements — DeguOS 26.12',
+    description:
+      'Check Minimum, Maximum, and Recommended CPU architecture, RAM, and storage specs for DeguOS 26.12.',
+  },
+  download: {
+    title: 'Download — DeguOS 26.12',
+    description:
+      'Configure and download DeguOS 26.12 ISO images with verified SHA-256 checksums and global mirrors.',
+  },
+};
+
 export default function App() {
   const [activePage, setActivePage] = useState<SectionId>(() =>
     typeof window !== 'undefined' ? getPageFromPath(window.location.pathname) : 'overview'
@@ -36,6 +64,32 @@ export default function App() {
       // Ignore storage failures
     }
   }, [bundleIds]);
+
+  useEffect(() => {
+    const meta = PAGE_META[activePage];
+    const currentUrl = window.location.origin + window.location.pathname;
+    document.title = meta.title;
+
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) {
+        el.setAttribute('content', content);
+      }
+    };
+
+    setMeta('meta[name="description"]', meta.description);
+    setMeta('meta[property="og:title"]', meta.title);
+    setMeta('meta[property="og:description"]', meta.description);
+    setMeta('meta[property="og:url"]', currentUrl);
+    setMeta('meta[name="twitter:title"]', meta.title);
+    setMeta('meta[name="twitter:description"]', meta.description);
+    setMeta('meta[name="twitter:url"]', currentUrl);
+
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) {
+      canonical.setAttribute('href', currentUrl);
+    }
+  }, [activePage]);
 
   useEffect(() => {
     const handlePopState = () => {

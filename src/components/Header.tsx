@@ -30,14 +30,14 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
     <header className="sticky top-0 z-40 border-b border-white/10 bg-[#090B10]/85 backdrop-blur-xl">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-8 px-6 py-3.5">
         <a
-          href="/"
+          href={getPathForPage('overview')}
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('overview');
           }}
-          className="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-md"
+          className="flex items-center gap-2 text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-md"
         >
-          <DeguLogo className="w-7 h-7 shrink-0" />
+          <DeguLogo className="w-9 h-9 shrink-0" />
           <span className="font-display">DeguOS</span>
         </a>
 
