@@ -24,6 +24,8 @@ interface Translations {
     about: string;
     requirements: string;
     download: string;
+    others: string;
+    wiki: string;
     communities: string;
     support: string;
     privacy: string;
@@ -53,6 +55,8 @@ const TRANSLATIONS: Record<LangCode, Translations> = {
       about: 'About',
       requirements: 'Requirements',
       download: 'Download',
+      others: 'Others',
+      wiki: 'Wiki',
       communities: 'Communities',
       support: 'Support',
       privacy: 'Privacy',
@@ -83,6 +87,8 @@ const TRANSLATIONS: Record<LangCode, Translations> = {
       about: 'حول',
       requirements: 'المتطلبات',
       download: 'تحميل',
+      others: 'أخرى',
+      wiki: 'ويكي',
       communities: 'المجتمعات',
       support: 'الدعم',
       privacy: 'الخصوصية',
@@ -113,6 +119,8 @@ const TRANSLATIONS: Record<LangCode, Translations> = {
       about: 'تعارف',
       requirements: 'ضروریات',
       download: 'ڈاؤن لوڈ',
+      others: 'مزید',
+      wiki: 'ویکی',
       communities: 'کمیونٹیز',
       support: 'سپورٹ',
       privacy: 'پرائیویسی',

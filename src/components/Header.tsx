@@ -1,4 +1,4 @@
-import { ChevronDown, Languages, Menu, Users, X } from 'lucide-react';
+import { BookOpen, ChevronDown, Languages, Menu, Users, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { LANGUAGE_OPTIONS, useLanguage } from '../contexts/LanguageContext';
 import { getPathForPage, PageRoute } from '../utils/deguLogic';
@@ -13,6 +13,8 @@ interface HeaderProps {
 
 export function Header({ activeSection, onNavigate }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileOthersOpen, setMobileOthersOpen] = useState(false);
+  const [othersMenuOpen, setOthersMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
@@ -24,7 +26,6 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
     { id: 'blog', label: t.nav.blog },
     { id: 'blog-how-to-install', label: t.nav.installation },
     { id: 'about', label: t.nav.about },
-    { id: 'requirements', label: t.nav.requirements },
     { id: 'download', label: t.nav.download },
   ];
 
@@ -41,12 +42,15 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
     const handleClickOutside = (event: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
         setLangMenuOpen(false);
+        setOthersMenuOpen(false);
       }
     };
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         setLangMenuOpen(false);
+        setOthersMenuOpen(false);
         setMobileMenuOpen(false);
+        setMobileOthersOpen(false);
       }
     };
     document.addEventListener('mousedown', handleClickOutside);
@@ -59,6 +63,8 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
 
   const handleLinkClick = (section: SectionId) => {
     setMobileMenuOpen(false);
+    setMobileOthersOpen(false);
+    setOthersMenuOpen(false);
     setLangMenuOpen(false);
     onNavigate(section);
   };
@@ -115,6 +121,48 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
               </a>
             );
           })}
+
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => {
+                setLangMenuOpen(false);
+                setOthersMenuOpen((prev) => !prev);
+              }}
+              aria-expanded={othersMenuOpen}
+              aria-haspopup="menu"
+              className={`inline-flex items-center gap-1 py-1 whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-sm cursor-pointer ${
+                othersMenuOpen ? 'text-white' : 'text-slate-400 hover:text-white'
+              }`}
+            >
+              <span>{t.nav.others}</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                  othersMenuOpen ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {othersMenuOpen && (
+              <div
+                role="menu"
+                className="absolute left-1/2 -translate-x-1/2 top-full z-50 mt-3.5 w-44 rounded-2xl border border-white/20 bg-[#0D1018] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.12)]"
+              >
+                <a
+                  href="https://beta-deguos.cc.cd/wiki/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  role="menuitem"
+                  onClick={() => setOthersMenuOpen(false)}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
+                >
+                  <BookOpen className="h-4 w-4 text-blue-400 shrink-0" aria-hidden="true" />
+                  <span>{t.nav.wiki}</span>
+                </a>
+              </div>
+            )}
+          </div>
         </nav>
 
         <div className="flex items-center gap-2 shrink-0">
@@ -130,7 +178,10 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
           <div className="relative">
             <button
               type="button"
-              onClick={() => setLangMenuOpen((prev) => !prev)}
+              onClick={() => {
+                setOthersMenuOpen(false);
+                setLangMenuOpen((prev) => !prev);
+              }}
               aria-expanded={langMenuOpen}
               aria-haspopup="menu"
               aria-label="Select language"
@@ -153,7 +204,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
             {langMenuOpen && (
               <div
                 role="menu"
-                className="absolute right-0 rtl:right-auto rtl:left-0 top-full z-50 mt-2.5 w-40 rounded-2xl border border-white/20 bg-[#0D1018]/75 p-1.5 shadow-2xl shadow-black/60 backdrop-blur-3xl backdrop-saturate-150"
+                className="absolute right-0 rtl:right-auto rtl:left-0 top-full z-50 mt-2.5 w-40 rounded-2xl border border-white/20 bg-[#0D1018] p-1.5 shadow-[0_20px_50px_rgba(0,0,0,0.82),inset_0_1px_0_rgba(255,255,255,0.12)]"
               >
                 {LANGUAGE_OPTIONS.map((option) => (
                   <button
@@ -182,7 +233,12 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
             type="button"
             onClick={() => {
               setLangMenuOpen(false);
-              setMobileMenuOpen((prev) => !prev);
+              setOthersMenuOpen(false);
+              setMobileMenuOpen((prev) => {
+                const next = !prev;
+                if (!next) setMobileOthersOpen(false);
+                return next;
+              });
             }}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
@@ -219,6 +275,42 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
                 </a>
               );
             })}
+
+            <div className="flex flex-col">
+              <button
+                type="button"
+                onClick={() => setMobileOthersOpen((prev) => !prev)}
+                aria-expanded={mobileOthersOpen}
+                className="flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white cursor-pointer"
+              >
+                <span>{t.nav.others}</span>
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-150 ${
+                    mobileOthersOpen ? 'rotate-180' : ''
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+
+              {mobileOthersOpen && (
+                <div className="mt-1 flex flex-col gap-1 ps-3">
+                  <a
+                    href="https://beta-deguos.cc.cd/wiki/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => {
+                      setMobileMenuOpen(false);
+                      setMobileOthersOpen(false);
+                    }}
+                    className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    <BookOpen className="h-4 w-4 text-blue-400 shrink-0" aria-hidden="true" />
+                    <span>{t.nav.wiki}</span>
+                  </a>
+                </div>
+              )}
+            </div>
+
             <button
               type="button"
               onClick={() => handleLinkClick('communities')}
