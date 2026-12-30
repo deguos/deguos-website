@@ -7,7 +7,7 @@ interface RequirementsSectionProps {
 
 export function RequirementsSection({ onNavigateDownload }: RequirementsSectionProps) {
   return (
-    <section id="requirements" className="min-h-[calc(100vh-140px)] bg-[#090B10]">
+    <section id="requirements" className="min-h-[calc(100vh-140px)]">
       <div className="mx-auto max-w-6xl px-6 py-14 lg:py-20">
         <div className="max-w-2xl">
           <p className="text-xs font-medium tracking-wide text-blue-400">
@@ -27,7 +27,7 @@ export function RequirementsSection({ onNavigateDownload }: RequirementsSectionP
               key={item.tier}
               className={`rounded-2xl border p-6 sm:p-7 ${
                 item.highlighted
-                  ? 'border-blue-500/60 bg-[#0F1626]'
+                  ? 'border-blue-500/50 bg-[#0F1626]/65 shadow-[0_12px_36px_rgba(37,99,235,0.22),inset_0_1px_0_rgba(147,197,253,0.18)] backdrop-blur-2xl backdrop-saturate-150'
                   : 'border-white/10 bg-[#0D1018]'
               }`}
             >
@@ -68,7 +68,7 @@ export function RequirementsSection({ onNavigateDownload }: RequirementsSectionP
           <button
             type="button"
             onClick={onNavigateDownload}
-            className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-blue-500 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 cursor-pointer"
+            className="inline-flex items-center gap-2 rounded-full glass-btn-primary px-6 py-3 text-sm font-medium text-white transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 cursor-pointer"
           >
             Download DeguOS 26.12
             <ArrowRight className="h-4 w-4" />

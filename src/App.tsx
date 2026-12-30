@@ -16,10 +16,10 @@ import {
   CALAMARES_INSTALL_STEPS,
   INSTALL_FAQS,
   INSTALL_QUICK_ANSWER,
-  PALESTINE_STATEMENT,
   RELEASE_FAQS,
   RELEASE_QUICK_ANSWER,
 } from './data/blogData';
+import { useLanguage } from './contexts/LanguageContext';
 import { ABOUT_FAQS, ABOUT_META_SUMMARY } from './data/deguData';
 import { getPageFromPath, getPathForPage, toggleBundleApp } from './utils/deguLogic';
 
@@ -113,6 +113,7 @@ const PAGE_META: Record<SectionId, { title: string; description: string; ogType:
 };
 
 export default function App() {
+  const { t } = useLanguage();
   const [activePage, setActivePage] = useState<SectionId>(() =>
     typeof window !== 'undefined' ? getPageFromPath(window.location.pathname) : 'overview'
   );
@@ -310,26 +311,37 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#090B10] text-slate-100">
+    <div className="relative min-h-screen bg-[#090B10] text-slate-100">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-0 overflow-hidden"
+      >
+        <div className="absolute -top-32 left-1/4 h-[520px] w-[520px] rounded-full bg-blue-600/14 blur-[130px]" />
+        <div className="absolute top-[38%] -right-24 h-[460px] w-[460px] rounded-full bg-emerald-600/10 blur-[130px]" />
+        <div className="absolute bottom-0 left-[12%] h-[420px] w-[420px] rounded-full bg-indigo-600/12 blur-[130px]" />
+      </div>
+      <div className="relative z-10">
       <Header activeSection={activePage} onNavigate={handleNavigate} />
       <div
         role="region"
         aria-label="Global Availability Notice"
-        className="border-b border-white/10 bg-[#0D1018]/90 px-6 py-2.5 text-center text-xs text-slate-300"
+        className="px-4 pt-1 pb-2 sm:px-6"
       >
-        <p className="mx-auto max-w-6xl leading-relaxed">
-          {PALESTINE_STATEMENT.noticeBanner}{' '}
-          <a
-            href={getPathForPage('blog-palestine')}
-            onClick={(e) => {
-              e.preventDefault();
-              handleNavigate('blog-palestine');
-            }}
-            className="font-medium tracking-wide text-blue-400 underline decoration-blue-400/50 underline-offset-4 hover:text-blue-300 hover:decoration-blue-300 transition-colors whitespace-nowrap"
-          >
-            READMORE
-          </a>
-        </p>
+        <div className="mx-auto max-w-6xl rounded-2xl border border-white/10 bg-[#090B10]/80 px-5 py-2 text-center text-xs text-slate-300 shadow-[0_6px_24px_rgba(0,0,0,0.3)] backdrop-blur-xl sm:rounded-full">
+          <p className="leading-relaxed">
+            {t.noticeBanner}{' '}
+            <a
+              href={getPathForPage('blog-palestine')}
+              onClick={(e) => {
+                e.preventDefault();
+                handleNavigate('blog-palestine');
+              }}
+              className="font-medium tracking-wide text-emerald-400 underline decoration-emerald-400/50 underline-offset-4 hover:text-emerald-300 hover:decoration-emerald-300 transition-colors whitespace-nowrap"
+            >
+              {t.readMore}
+            </a>
+          </p>
+        </div>
       </div>
       <main>
         {activePage === 'overview' && (
@@ -372,6 +384,7 @@ export default function App() {
         {activePage === '404' && <NotFoundSection onNavigate={handleNavigate} />}
       </main>
       <Footer onNavigate={handleNavigate} />
+      </div>
     </div>
   );
 }

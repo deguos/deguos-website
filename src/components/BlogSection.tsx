@@ -28,6 +28,7 @@ import { PERFORMANCE_METRICS, SYSTEM_REQUIREMENTS } from '../data/deguData';
 import { getPathForPage } from '../utils/deguLogic';
 import { SectionId } from './Header';
 import { OptimizedImage } from './OptimizedImage';
+import { FaqSearchList } from './FaqSearchList';
 
 interface BlogSectionProps {
   mode: 'index' | 'release-26-12' | 'how-to-install' | 'palestine';
@@ -123,7 +124,7 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
                           e.preventDefault();
                           onNavigate(leadPost.route);
                         }}
-                        className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition-colors duration-150 hover:bg-blue-500 whitespace-nowrap shrink-0"
+                        className="inline-flex items-center gap-2 rounded-full glass-btn-primary px-5 py-2.5 text-sm font-medium text-white transition-all duration-150 whitespace-nowrap shrink-0"
                       >
                         Open Installation Guide
                         <ArrowRight className="h-4 w-4" />
@@ -283,7 +284,7 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
             {/* AEO Quick Answer Callout */}
             <aside
               aria-label="Quick Installation Summary"
-              className="mt-8 rounded-2xl border border-blue-500/25 bg-blue-500/10 p-6"
+              className="mt-8 rounded-2xl border border-blue-400/25 bg-blue-500/12 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_8px_28px_rgba(37,99,235,0.12),inset_0_1px_0_rgba(255,255,255,0.1)] p-6"
             >
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-300">
                 <BookOpen className="h-4 w-4" aria-hidden="true" />
@@ -612,28 +613,19 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
             </section>
 
             {/* Section 6: Frequently Asked Questions */}
-            <section id="install-faq" aria-labelledby="install-faq-heading" className="mt-16">
+            <section id="install-faq" aria-labelledby="install-faq-heading" className="mt-16 scroll-mt-28">
               <h2
                 id="install-faq-heading"
-                className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl"
+                className="scroll-mt-28 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl"
               >
                 6. Installation Frequently Asked Questions
               </h2>
-              <dl className="mt-6 space-y-4">
-                {INSTALL_FAQS.map((faq) => (
-                  <div
-                    key={faq.question}
-                    className="rounded-2xl border border-white/10 bg-[#0D1018] p-6"
-                  >
-                    <dt className="font-display text-base font-semibold text-white sm:text-lg">
-                      {faq.question}
-                    </dt>
-                    <dd className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
-                      {faq.answer}
-                    </dd>
-                  </div>
-                ))}
-              </dl>
+              <FaqSearchList
+                faqs={INSTALL_FAQS}
+                inputId="install-faq-search"
+                placeholder="Filter installation FAQs (e.g., Secure Boot, dual-boot, NVIDIA, RAM)..."
+                ariaLabel="Search installation frequently asked questions"
+              />
             </section>
 
             {/* Bottom Navigation & CTA */}
@@ -653,7 +645,7 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
                     e.preventDefault();
                     onNavigate('blog-release-26-12');
                   }}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-white/30 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full glass-btn-secondary px-4 py-2.5 text-sm font-medium text-slate-200 hover:text-white transition-all"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   26.12 Release Notes
@@ -661,7 +653,7 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('download')}
-                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-500 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full glass-btn-primary px-5 py-2.5 text-sm font-medium text-white transition-all cursor-pointer"
                 >
                   Download DeguOS 26.12 ISO
                   <ArrowRight className="h-4 w-4" />
@@ -741,7 +733,7 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
 
             <aside
               aria-label="Official Notice"
-              className="mt-8 rounded-2xl border border-blue-500/25 bg-blue-500/10 p-6"
+              className="mt-8 rounded-2xl border border-blue-400/25 bg-blue-500/12 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_8px_28px_rgba(37,99,235,0.12),inset_0_1px_0_rgba(255,255,255,0.1)] p-6"
             >
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-300">
                 <Globe className="h-4 w-4" aria-hidden="true" />
@@ -785,7 +777,7 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
                     e.preventDefault();
                     onNavigate('blog');
                   }}
-                  className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-white/30 hover:text-white transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full glass-btn-secondary px-4 py-2.5 text-sm font-medium text-slate-200 hover:text-white transition-all"
                 >
                   <ArrowLeft className="h-4 w-4" />
                   All Posts
@@ -793,7 +785,7 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
                 <button
                   type="button"
                   onClick={() => onNavigate('download')}
-                  className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-500 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-2 rounded-full glass-btn-primary px-5 py-2.5 text-sm font-medium text-white transition-all cursor-pointer"
                 >
                   Download DeguOS 26.12
                   <ArrowRight className="h-4 w-4" />
@@ -859,7 +851,7 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
           {/* AEO Direct Answer Box */}
           <aside
             aria-label="Quick Answer Summary"
-            className="mt-8 rounded-2xl border border-blue-500/25 bg-blue-500/10 p-6"
+            className="mt-8 rounded-2xl border border-blue-400/25 bg-blue-500/12 backdrop-blur-2xl backdrop-saturate-150 shadow-[0_8px_28px_rgba(37,99,235,0.12),inset_0_1px_0_rgba(255,255,255,0.1)] p-6"
           >
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-blue-300">
               <BookOpen className="h-4 w-4" aria-hidden="true" />
@@ -1054,28 +1046,19 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
           </section>
 
           {/* Section 5: AEO Frequently Asked Questions */}
-          <section aria-labelledby="faq-heading" className="mt-16">
+          <section id="release-faq" aria-labelledby="faq-heading" className="mt-16 scroll-mt-28">
             <h2
               id="faq-heading"
-              className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl"
+              className="scroll-mt-28 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl"
             >
               Frequently Asked Questions
             </h2>
-            <dl className="mt-6 space-y-4">
-              {RELEASE_FAQS.map((faq) => (
-                <div
-                  key={faq.question}
-                  className="rounded-2xl border border-white/10 bg-[#0D1018] p-6"
-                >
-                  <dt className="font-display text-base font-semibold text-white sm:text-lg">
-                    {faq.question}
-                  </dt>
-                  <dd className="mt-2 text-sm leading-relaxed text-slate-300 sm:text-base">
-                    {faq.answer}
-                  </dd>
-                </div>
-              ))}
-            </dl>
+            <FaqSearchList
+              faqs={RELEASE_FAQS}
+              inputId="release-faq-search"
+              placeholder="Filter release FAQs (e.g., Debian 13, Windows, requirements, flavour)..."
+              ariaLabel="Search release frequently asked questions"
+            />
           </section>
 
           {/* Bottom Navigation & CTA */}
@@ -1095,7 +1078,7 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
                   e.preventDefault();
                   onNavigate('blog');
                 }}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-white/30 hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 rounded-full glass-btn-secondary px-4 py-2.5 text-sm font-medium text-slate-200 hover:text-white transition-all"
               >
                 <ArrowLeft className="h-4 w-4" />
                 All Posts
@@ -1106,14 +1089,14 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
                   e.preventDefault();
                   onNavigate('blog-how-to-install');
                 }}
-                className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-white/30 hover:text-white transition-colors"
+                className="inline-flex items-center gap-2 rounded-full glass-btn-secondary px-4 py-2.5 text-sm font-medium text-slate-200 hover:text-white transition-all"
               >
                 How to Install
               </a>
               <button
                 type="button"
                 onClick={() => onNavigate('download')}
-                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-blue-500 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 rounded-full glass-btn-primary px-5 py-2.5 text-sm font-medium text-white transition-all cursor-pointer"
               >
                 Download DeguOS 26.12
                 <ArrowRight className="h-4 w-4" />

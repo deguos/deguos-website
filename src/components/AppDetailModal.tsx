@@ -52,7 +52,7 @@ export function AppDetailModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="app-modal-title"
-        className="w-full max-w-lg rounded-2xl border border-white/15 bg-[#10141F] p-6 sm:p-7 shadow-2xl"
+        className="w-full max-w-lg rounded-2xl border border-white/15 bg-[#10141F]/70 backdrop-blur-3xl backdrop-saturate-150 p-6 sm:p-7 shadow-[0_20px_60px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.12)]"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-start justify-between gap-4">
@@ -85,7 +85,7 @@ export function AppDetailModal({
         <p className="mt-3 text-sm font-medium text-blue-300">{app.tagline}</p>
         <p className="mt-3 text-sm leading-relaxed text-slate-300">{app.description}</p>
 
-        <div className="mt-6 space-y-3 rounded-xl border border-white/10 bg-[#090B10] p-4">
+        <div className="mt-6 space-y-3 rounded-xl border border-white/12 bg-[#090B10]/55 backdrop-blur-xl p-4">
           <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
             <span>Terminal install command</span>
             <span className="inline-flex items-center gap-1 text-emerald-400">
@@ -98,7 +98,7 @@ export function AppDetailModal({
             <button
               type="button"
               onClick={handleCopyCommand}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-slate-200 hover:bg-white/10 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 rounded-full glass-btn-secondary px-3.5 py-1.5 text-xs font-medium text-slate-200 transition-all whitespace-nowrap shrink-0 cursor-pointer"
             >
               {copied ? (
                 <>
@@ -134,17 +134,17 @@ export function AppDetailModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg border border-white/10 px-4 py-2 text-sm font-medium text-slate-300 hover:bg-white/5 hover:text-white transition-colors cursor-pointer"
+            className="rounded-full glass-btn-secondary px-4 py-2 text-sm font-medium text-slate-200 hover:text-white transition-all cursor-pointer"
           >
             Close
           </button>
           <button
             type="button"
             onClick={() => onToggleBundle(app.id)}
-            className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium transition-all cursor-pointer ${
               inBundle
-                ? 'border border-blue-500/40 bg-blue-600/20 text-blue-300 hover:bg-blue-600/30'
-                : 'bg-blue-600 text-white hover:bg-blue-500'
+                ? 'border border-blue-400/40 bg-blue-500/20 text-blue-200 backdrop-blur-xl hover:bg-blue-500/30'
+                : 'glass-btn-primary text-white'
             }`}
           >
             {inBundle ? (

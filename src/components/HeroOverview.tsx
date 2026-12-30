@@ -1,6 +1,7 @@
 import { ArrowRight, Layers } from 'lucide-react';
 import { useState } from 'react';
 import { CAPABILITIES, PERFORMANCE_METRICS, SHOWCASE_SCENES } from '../data/deguData';
+import { useLanguage } from '../contexts/LanguageContext';
 import { getPathForPage } from '../utils/deguLogic';
 import { OptimizedImage } from './OptimizedImage';
 
@@ -11,6 +12,7 @@ interface HeroOverviewProps {
 
 export function HeroOverview({ onNavigateDownload, onNavigateBlogRelease }: HeroOverviewProps) {
   const [imageFailed, setImageFailed] = useState(false);
+  const { t } = useLanguage();
 
   const activeScene = SHOWCASE_SCENES[0];
 
@@ -24,7 +26,7 @@ export function HeroOverview({ onNavigateDownload, onNavigateBlogRelease }: Hero
       <div className="relative mx-auto max-w-6xl px-6 pt-12 pb-16 lg:pt-16 lg:pb-20">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-xs font-medium tracking-wide text-blue-400">
-            DeguOS 26.12 Release ·{' '}
+            {t.hero.releaseLabel} ·{' '}
             <a
               href={getPathForPage('blog-release-26-12')}
               onClick={(e) => {
@@ -33,7 +35,7 @@ export function HeroOverview({ onNavigateDownload, onNavigateBlogRelease }: Hero
               }}
               className="underline decoration-blue-400/50 underline-offset-4 hover:text-blue-300 hover:decoration-blue-300 transition-colors"
             >
-              READMORE
+              {t.readMore}
             </a>
           </p>
 
@@ -45,22 +47,21 @@ export function HeroOverview({ onNavigateDownload, onNavigateBlogRelease }: Hero
               textWrap: 'balance',
             }}
           >
-            Freemium, fast and secure operating system.
+            {t.hero.title}
           </h1>
 
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-            DeguOS gives you a fast, clutter-free desktop where apps open right away and updates
-            never slow you down.
+            {t.hero.subtitle}
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
             <button
               type="button"
               onClick={onNavigateDownload}
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-blue-500 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full glass-btn-primary px-6 py-3 text-sm font-medium text-white transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400 cursor-pointer"
             >
-              Download DeguOS 26.12
-              <ArrowRight className="h-4 w-4" />
+              {t.hero.cta}
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" />
             </button>
           </div>
         </div>
@@ -107,11 +108,10 @@ export function HeroOverview({ onNavigateDownload, onNavigateBlogRelease }: Hero
         <div className="mt-20">
           <div className="max-w-2xl">
             <h2 className="font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-              Made for everyday speed and real people
+              {t.hero.sectionTitle}
             </h2>
             <p className="mt-3 text-base text-slate-400">
-              Switch from heavy systems or fussy setups to a desktop that feels effortless from your
-              very first boot.
+              {t.hero.sectionSubtitle}
             </p>
           </div>
 

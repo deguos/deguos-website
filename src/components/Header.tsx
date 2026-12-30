@@ -1,5 +1,6 @@
-import { Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { ChevronDown, Languages, Menu, Users, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { LANGUAGE_OPTIONS, useLanguage } from '../contexts/LanguageContext';
 import { getPathForPage, PageRoute } from '../utils/deguLogic';
 import { DeguLogo } from './DeguLogo';
 
@@ -10,44 +11,84 @@ interface HeaderProps {
   onNavigate: (section: SectionId) => void;
 }
 
-const NAV_ITEMS: { id: SectionId; label: string }[] = [
-  { id: 'overview', label: 'Overview' },
-  { id: 'marketplace', label: 'Marketplace' },
-  { id: 'blog', label: 'Blog' },
-  { id: 'blog-how-to-install', label: 'Installation' },
-  { id: 'about', label: 'About' },
-  { id: 'requirements', label: 'Requirements' },
-  { id: 'download', label: 'Download' },
-];
-
 export function Header({ activeSection, onNavigate }: HeaderProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const headerRef = useRef<HTMLElement>(null);
+  const { lang, setLang, t, currentOption } = useLanguage();
+
+  const navItems: { id: SectionId; label: string }[] = [
+    { id: 'overview', label: t.nav.overview },
+    { id: 'marketplace', label: t.nav.marketplace },
+    { id: 'blog', label: t.nav.blog },
+    { id: 'blog-how-to-install', label: t.nav.installation },
+    { id: 'about', label: t.nav.about },
+    { id: 'requirements', label: t.nav.requirements },
+    { id: 'download', label: t.nav.download },
+  ];
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 12);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
+        setLangMenuOpen(false);
+      }
+    };
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setLangMenuOpen(false);
+        setMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleEscape);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleEscape);
+    };
+  }, []);
 
   const handleLinkClick = (section: SectionId) => {
     setMobileMenuOpen(false);
+    setLangMenuOpen(false);
     onNavigate(section);
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-[#090B10]/85 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 lg:gap-8 px-6 py-3.5">
+    <header ref={headerRef} className="sticky top-0 z-40 px-4 pt-3 pb-2 sm:px-6">
+      <div
+        className={`mx-auto flex max-w-6xl items-center justify-between gap-3 rounded-full border px-4 py-2.5 transition-all duration-300 lg:gap-6 ${
+          scrolled
+            ? 'border-white/20 bg-[#090B10]/35 shadow-[0_8px_36px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-3xl backdrop-saturate-150'
+            : 'border-white/15 bg-[#090B10]/55 shadow-[0_6px_28px_rgba(0,0,0,0.35),inset_0_1px_0_rgba(255,255,255,0.08)] backdrop-blur-2xl backdrop-saturate-150'
+        }`}
+      >
         <a
           href={getPathForPage('overview')}
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('overview');
           }}
-          className="flex items-center gap-2 text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 rounded-md"
+          className="flex items-center gap-2 rounded-full pr-1 text-lg font-semibold tracking-tight text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
         >
-          <DeguLogo className="w-9 h-9 shrink-0" />
+          <DeguLogo className="w-8 h-8 shrink-0" />
           <span className="font-display">DeguOS</span>
         </a>
 
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-slate-300"
+          className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-slate-300"
         >
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const isActive =
               activeSection === item.id ||
               (item.id === 'blog' &&
@@ -68,7 +109,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
                 {isActive && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[15px] h-0.5 bg-blue-500"
+                    className="absolute inset-x-0 -bottom-[9px] h-0.5 rounded-full bg-blue-500"
                   />
                 )}
               </a>
@@ -76,31 +117,86 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
           })}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
             onClick={() => handleLinkClick('communities')}
-            className="hidden lg:inline-flex items-center justify-center rounded-lg bg-green-600 px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-green-500 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-400 cursor-pointer"
+            className="hidden lg:inline-flex items-center justify-center gap-1.5 rounded-full glass-btn-emerald px-4 py-2 text-sm font-medium text-white transition-all duration-150 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 cursor-pointer"
           >
-            Communities
+            <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
+            {t.nav.communities}
           </button>
+
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setLangMenuOpen((prev) => !prev)}
+              aria-expanded={langMenuOpen}
+              aria-haspopup="menu"
+              aria-label="Select language"
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-2 text-sm font-medium transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+                scrolled
+                  ? 'border-white/20 bg-white/10 text-white hover:bg-white/15'
+                  : 'border-white/15 bg-white/5 text-slate-100 hover:bg-white/10'
+              }`}
+            >
+              <Languages className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{currentOption.shortLabel}</span>
+              <ChevronDown
+                className={`h-3.5 w-3.5 transition-transform duration-150 ${
+                  langMenuOpen ? 'rotate-180' : ''
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+
+            {langMenuOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 rtl:right-auto rtl:left-0 top-full z-50 mt-2.5 w-40 rounded-2xl border border-white/20 bg-[#0D1018]/75 p-1.5 shadow-2xl shadow-black/60 backdrop-blur-3xl backdrop-saturate-150"
+              >
+                {LANGUAGE_OPTIONS.map((option) => (
+                  <button
+                    key={option.code}
+                    type="button"
+                    role="menuitem"
+                    onClick={() => {
+                      setLang(option.code);
+                      setLangMenuOpen(false);
+                    }}
+                    className={`flex w-full items-center justify-between rounded-xl px-3 py-2 text-sm font-medium cursor-pointer transition-colors ${
+                      lang === option.code
+                        ? 'bg-[#0A7A4B]/25 text-emerald-300'
+                        : 'text-slate-200 hover:bg-white/10 hover:text-white'
+                    }`}
+                  >
+                    <span>{option.label}</span>
+                    <span className="text-xs opacity-70">{option.shortLabel}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
           <button
             type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            onClick={() => {
+              setLangMenuOpen(false);
+              setMobileMenuOpen((prev) => !prev);
+            }}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileMenuOpen}
-            className="inline-flex lg:hidden items-center justify-center rounded-lg border border-white/10 bg-white/5 p-2 text-slate-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer"
+            className="inline-flex lg:hidden items-center justify-center rounded-full border border-white/15 bg-white/5 p-2 text-slate-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 cursor-pointer"
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
         </div>
       </div>
 
       {mobileMenuOpen && (
-        <div className="lg:hidden border-t border-white/10 bg-[#0D1018] px-6 py-4">
-          <nav aria-label="Mobile Navigation" className="flex flex-col gap-2">
-            {NAV_ITEMS.map((item) => {
+        <div className="mx-auto mt-2 max-w-6xl rounded-3xl border border-white/20 bg-[#0D1018]/75 px-5 py-4 shadow-2xl backdrop-blur-3xl backdrop-saturate-150 lg:hidden">
+          <nav aria-label="Mobile Navigation" className="flex flex-col gap-1.5">
+            {navItems.map((item) => {
               const isActive =
                 activeSection === item.id ||
                 (item.id === 'blog' &&
@@ -113,7 +209,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
                     e.preventDefault();
                     handleLinkClick(item.id);
                   }}
-                  className={`rounded-lg px-3 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
+                  className={`rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors whitespace-nowrap ${
                     isActive
                       ? 'bg-blue-600/15 text-blue-400'
                       : 'text-slate-300 hover:bg-white/5 hover:text-white'
@@ -126,9 +222,10 @@ export function Header({ activeSection, onNavigate }: HeaderProps) {
             <button
               type="button"
               onClick={() => handleLinkClick('communities')}
-              className="mt-2 w-full rounded-lg bg-green-600 px-4 py-2.5 text-sm font-medium text-white hover:bg-green-500 transition-colors cursor-pointer"
+              className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-full glass-btn-emerald px-4 py-2.5 text-sm font-medium text-white transition-all cursor-pointer"
             >
-              Communities
+              <Users className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {t.nav.communities}
             </button>
           </nav>
         </div>

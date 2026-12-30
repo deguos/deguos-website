@@ -8,6 +8,7 @@ import {
   TARGET_PLATFORMS,
   TargetId,
 } from '../data/deguData';
+import type { FaqItem } from '../data/blogData';
 
 export const DEGU_RELEASE_VERSION = '26.12';
 
@@ -40,6 +41,19 @@ export function filterApps(
 
     const haystack = `${app.name} ${app.tagline} ${app.description} ${app.category} ${app.maintainer}`.toLowerCase();
     return haystack.includes(normalizedQuery);
+  });
+}
+
+export function filterFaqs(faqs: FaqItem[], query: string): FaqItem[] {
+  const normalizedQuery = query.trim().toLowerCase();
+  if (!normalizedQuery) {
+    return faqs;
+  }
+
+  const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
+  return faqs.filter((faq) => {
+    const haystack = `${faq.question} ${faq.answer}`.toLowerCase();
+    return tokens.every((token) => haystack.includes(token));
   });
 }
 

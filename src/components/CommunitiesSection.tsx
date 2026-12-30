@@ -116,14 +116,14 @@ export function CommunitiesSection({ onNavigate }: CommunitiesSectionProps) {
             <button
               type="button"
               onClick={() => onNavigate('blog-how-to-install')}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-4 py-2.5 text-sm font-medium text-slate-200 hover:border-white/30 hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full glass-btn-secondary px-4 py-2.5 text-sm font-medium text-slate-200 hover:text-white transition-all cursor-pointer"
             >
               Installation Guide
             </button>
             <button
               type="button"
               onClick={() => onNavigate('download')}
-              className="inline-flex items-center gap-2 rounded-xl bg-green-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-green-500 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full glass-btn-emerald px-5 py-2.5 text-sm font-medium text-white transition-all cursor-pointer"
             >
               Download DeguOS 26.12
               <ArrowRight className="h-4 w-4" aria-hidden="true" />

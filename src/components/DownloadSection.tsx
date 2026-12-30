@@ -82,7 +82,7 @@ export function DownloadSection({ bundleIds = [], onClearBundle }: DownloadSecti
   return (
     <section
       id="download"
-      className="relative min-h-[calc(100vh-140px)] overflow-hidden bg-[#090B10]"
+      className="relative min-h-[calc(100vh-140px)] overflow-hidden"
     >
       <div
         aria-hidden="true"
@@ -113,9 +113,9 @@ export function DownloadSection({ bundleIds = [], onClearBundle }: DownloadSecti
                       onClick={() => {
                         setTargetId(target.id);
                       }}
-                      className={`flex items-center justify-between gap-4 rounded-2xl border p-5 text-left transition-colors duration-150 cursor-pointer ${
+                      className={`flex items-center justify-between gap-4 rounded-2xl border p-5 text-left transition-all duration-150 cursor-pointer backdrop-blur-2xl backdrop-saturate-150 ${
                         active
-                          ? 'border-blue-500/70 bg-blue-600/12 text-white'
+                          ? 'border-blue-500/60 bg-blue-600/15 text-white shadow-[0_10px_28px_rgba(37,99,235,0.22),inset_0_1px_0_rgba(147,197,253,0.18)]'
                           : 'border-white/10 bg-[#0D1018] text-slate-300 hover:border-white/20'
                       }`}
                     >
@@ -146,7 +146,7 @@ export function DownloadSection({ bundleIds = [], onClearBundle }: DownloadSecti
                   const ItemIcon = item.icon;
                   return (
                     <li key={item.title} className="flex items-start gap-3.5">
-                      <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-[#090B10] text-blue-400">
+                      <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/12 bg-[#090B10]/55 backdrop-blur-xl text-blue-400">
                         {item.isBrandLogo ? (
                           <DeguLogo className="h-6 w-6" monochrome />
                         ) : (
@@ -174,9 +174,6 @@ export function DownloadSection({ bundleIds = [], onClearBundle }: DownloadSecti
                   <h2 className="mt-1 font-display text-2xl font-semibold text-white">
                     {artifact.editionName}
                   </h2>
-                  <p className="mt-1 text-xs text-slate-400">
-                    Bootable Live ISO · Linux 6.14 LTS-Degu
-                  </p>
                 </div>
                 <div className="shrink-0 text-right">
                   <p className="whitespace-nowrap font-mono text-lg font-semibold text-blue-400 tabular-nums">
@@ -189,7 +186,7 @@ export function DownloadSection({ bundleIds = [], onClearBundle }: DownloadSecti
               <dl className="mt-6 space-y-5 text-xs">
                 <div>
                   <dt className="text-slate-400">ISO Filename</dt>
-                  <dd className="mt-1.5 rounded-xl border border-white/10 bg-[#090B10] px-3.5 py-2.5 font-mono text-sm text-white break-all">
+                  <dd className="mt-1.5 rounded-xl border border-white/12 bg-[#090B10]/55 backdrop-blur-xl px-3.5 py-2.5 font-mono text-sm text-white break-all">
                     {artifact.filename}
                   </dd>
                 </div>
@@ -215,14 +212,14 @@ export function DownloadSection({ bundleIds = [], onClearBundle }: DownloadSecti
                       )}
                     </button>
                   </div>
-                  <dd className="mt-1.5 rounded-xl border border-white/10 bg-[#090B10] px-3.5 py-3 font-mono text-[11px] leading-relaxed text-slate-300 break-all">
+                  <dd className="mt-1.5 rounded-xl border border-white/12 bg-[#090B10]/55 backdrop-blur-xl px-3.5 py-3 font-mono text-[11px] leading-relaxed text-slate-300 break-all">
                     {artifact.sha256}
                   </dd>
                 </div>
               </dl>
 
               {bundleSummary.count > 0 && (
-                <div className="mt-6 rounded-xl border border-white/10 bg-[#090B10] p-4">
+                <div className="mt-6 rounded-xl border border-white/12 bg-[#090B10]/55 backdrop-blur-xl p-4">
                   <div className="flex items-center justify-between gap-2 text-xs">
                     <span className="inline-flex items-center gap-1.5 font-medium text-slate-300">
                       <Terminal className="h-3.5 w-3.5 text-blue-400" aria-hidden="true" />
@@ -292,7 +289,7 @@ export function DownloadSection({ bundleIds = [], onClearBundle }: DownloadSecti
               )}
             </button>
           </div>
-          <code className="mt-3 block overflow-x-auto whitespace-nowrap rounded-xl border border-white/10 bg-[#090B10] px-4 py-3 font-mono text-xs text-slate-300">
+          <code className="mt-3 block overflow-x-auto whitespace-nowrap rounded-xl border border-white/12 bg-[#090B10]/55 backdrop-blur-xl px-4 py-3 font-mono text-xs text-slate-300">
             {verifyCommand}
           </code>
         </div>

@@ -30,6 +30,7 @@ import {
   buildBundleSummary,
   containsForbiddenBrandTerms,
   filterApps,
+  filterFaqs,
   getIsoArtifact,
   getPageFromPath,
   getPathForPage,
@@ -50,6 +51,26 @@ test('filterApps filters by category and search query accurately', () => {
 
   const empty = filterApps(MARKETPLACE_APPS, 'nonexistent-pkg-xyz', 'All');
   assert.equal(empty.length, 0);
+});
+
+test('filterFaqs matches questions and answers across single and multiple keywords', () => {
+  assert.equal(filterFaqs(INSTALL_FAQS, '').length, INSTALL_FAQS.length);
+  assert.equal(filterFaqs(INSTALL_FAQS, '   ').length, INSTALL_FAQS.length);
+
+  const secureBoot = filterFaqs(INSTALL_FAQS, 'Secure Boot');
+  assert.equal(secureBoot.length, 1);
+  assert.ok(secureBoot[0].question.toLowerCase().includes('secure boot'));
+
+  const multiToken = filterFaqs(INSTALL_FAQS, 'nvidia driver');
+  assert.equal(multiToken.length, 1);
+  assert.ok(multiToken[0].question.includes('NVIDIA'));
+
+  const releaseDebian = filterFaqs(RELEASE_FAQS, 'DEBIAN 13');
+  assert.equal(releaseDebian.length, 1);
+  assert.ok(releaseDebian[0].answer.includes('Debian 13'));
+
+  const noMatch = filterFaqs(RELEASE_FAQS, 'quantum-flux-xyz');
+  assert.equal(noMatch.length, 0);
 });
 
 test('toggleBundleApp adds and removes app IDs without duplicates', () => {

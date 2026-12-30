@@ -50,7 +50,7 @@ export function SupportSection({ onNavigate }: SupportSectionProps) {
             <button
               type="button"
               onClick={() => onNavigate('marketplace')}
-              className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-medium text-white hover:bg-blue-500 transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full glass-btn-primary px-6 py-3 text-sm font-medium text-white transition-all cursor-pointer"
             >
               Open Marketplace Support Services
               <ArrowRight className="h-4 w-4" />
@@ -58,7 +58,7 @@ export function SupportSection({ onNavigate }: SupportSectionProps) {
             <button
               type="button"
               onClick={() => onNavigate('blog-how-to-install')}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/15 px-6 py-3 text-sm font-medium text-slate-200 hover:border-white/30 hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-full glass-btn-secondary px-6 py-3 text-sm font-medium text-slate-200 hover:text-white transition-all cursor-pointer"
             >
               Read Free Documentation
             </button>
