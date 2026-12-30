@@ -3,7 +3,6 @@ import { useMemo, useState } from 'react';
 import { MARKETPLACE_APPS, TARGET_PLATFORMS, TargetId } from '../data/deguData';
 import {
   buildBundleSummary,
-  buildManifestText,
   DEGU_RELEASE_VERSION,
   getIsoArtifact,
 } from '../utils/deguLogic';
@@ -38,9 +37,8 @@ export function DownloadSection({ bundleIds = [], onClearBundle }: DownloadSecti
   const [copiedHash, setCopiedHash] = useState(false);
   const [copiedVerifyCmd, setCopiedVerifyCmd] = useState(false);
   const [copiedBundleCmd, setCopiedBundleCmd] = useState(false);
-  const [downloadTriggered, setDownloadTriggered] = useState<string | null>(null);
 
-  const artifact = useMemo(() => getIsoArtifact('workstation', targetId, 'global'), [targetId]);
+  const artifact = useMemo(() => getIsoArtifact('desktop', targetId, 'global'), [targetId]);
 
   const verifyCommand = `echo "${artifact.sha256}  ${artifact.filename}" | sha256sum -c -`;
 
@@ -79,19 +77,7 @@ export function DownloadSection({ bundleIds = [], onClearBundle }: DownloadSecti
     setTimeout(() => setCopiedBundleCmd(false), 1800);
   };
 
-  const handleDownloadManifest = () => {
-    const manifestText = buildManifestText(artifact, bundleSummary.command);
-    const blob = new Blob([manifestText], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const anchor = document.createElement('a');
-    anchor.href = url;
-    anchor.download = `${artifact.filename}.manifest.txt`;
-    document.body.appendChild(anchor);
-    anchor.click();
-    document.body.removeChild(anchor);
-    URL.revokeObjectURL(url);
-    setDownloadTriggered(artifact.filename);
-  };
+
 
   return (
     <section
@@ -126,7 +112,6 @@ export function DownloadSection({ bundleIds = [], onClearBundle }: DownloadSecti
                       type="button"
                       onClick={() => {
                         setTargetId(target.id);
-                        setDownloadTriggered(null);
                       }}
                       className={`flex items-center justify-between gap-4 rounded-2xl border p-5 text-left transition-colors duration-150 cursor-pointer ${
                         active
@@ -278,29 +263,7 @@ export function DownloadSection({ bundleIds = [], onClearBundle }: DownloadSecti
                 </div>
               )}
 
-              <button
-                type="button"
-                onClick={handleDownloadManifest}
-                className="mt-7 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-semibold text-white transition-colors duration-150 hover:bg-blue-500 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" />
-                Download ISO &amp; Checksum
-              </button>
 
-              {downloadTriggered && (
-                <div
-                  role="status"
-                  className="mt-4 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-xs text-emerald-200"
-                >
-                  <p className="font-medium">
-                    Verified manifest saved for {downloadTriggered}
-                  </p>
-                  <p className="mt-1 text-emerald-300/80">
-                    Flash with <code className="font-mono">degu-flash</code> or verify with{' '}
-                    <code className="font-mono">sha256sum</code> before booting.
-                  </p>
-                </div>
-              )}
             </div>
           </div>
         </div>

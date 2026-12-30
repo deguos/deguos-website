@@ -2,6 +2,7 @@ import { ArrowRight, Layers } from 'lucide-react';
 import { useState } from 'react';
 import { CAPABILITIES, PERFORMANCE_METRICS, SHOWCASE_SCENES } from '../data/deguData';
 import { getPathForPage } from '../utils/deguLogic';
+import { OptimizedImage } from './OptimizedImage';
 
 interface HeroOverviewProps {
   onNavigateDownload: () => void;
@@ -67,9 +68,14 @@ export function HeroOverview({ onNavigateDownload, onNavigateBlogRelease }: Hero
         <div className="mt-10">
           <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#10141F] aspect-[16/9]">
             {!imageFailed ? (
-              <img
-                src={`${import.meta.env.BASE_URL}${activeScene.imageSrc.replace(/^\//, '')}`}
+              <OptimizedImage
+                src={activeScene.imageSrc}
                 alt={activeScene.imageAlt}
+                width={1920}
+                height={1080}
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
                 referrerPolicy="no-referrer"
                 onError={() => setImageFailed(true)}
                 className="h-full w-full object-cover"

@@ -28,7 +28,6 @@ import {
 } from '../data/blogData';
 import {
   buildBundleSummary,
-  buildManifestText,
   containsForbiddenBrandTerms,
   filterApps,
   getIsoArtifact,
@@ -78,19 +77,15 @@ test('buildBundleSummary calculates total size and install command', () => {
 });
 
 test('getIsoArtifact builds deterministic ISO filenames, sizes, and SHA-256 hashes', () => {
-  const workstationX86 = getIsoArtifact('workstation', 'x86_64', 'global');
-  assert.equal(workstationX86.filename, 'deguos-26.12-workstation-x86_64.iso');
-  assert.equal(workstationX86.sizeGB, '1.84 GB');
-  assert.equal(workstationX86.sha256.length, 64);
+  const desktopX86 = getIsoArtifact('desktop', 'x86_64', 'global');
+  assert.equal(desktopX86.filename, 'deguos-26.12-desktop-x86_64.iso');
+  assert.equal(desktopX86.sizeGB, '1.84 GB');
+  assert.equal(desktopX86.sha256.length, 64);
 
   const studioArm = getIsoArtifact('studio', 'arm64', 'eu');
   assert.equal(studioArm.filename, 'deguos-26.12-studio-arm64.iso');
   assert.ok(studioArm.mirrorUrl.includes('eu.cdn.deguos.org'));
-  assert.notEqual(studioArm.sha256, workstationX86.sha256);
-
-  const manifest = buildManifestText(studioArm, 'degu install degu-studio');
-  assert.ok(manifest.includes('deguos-26.12-studio-arm64.iso'));
-  assert.ok(manifest.includes('degu install degu-studio'));
+  assert.notEqual(studioArm.sha256, desktopX86.sha256);
 });
 
 test('getPageFromPath and getPathForPage map clean URLs deterministically', () => {
@@ -111,7 +106,11 @@ test('getPageFromPath and getPathForPage map clean URLs deterministically', () =
   assert.equal(getPageFromPath('/requirements'), 'requirements');
   assert.equal(getPageFromPath('/requirements/'), 'requirements');
   assert.equal(getPageFromPath('/download'), 'download');
-  assert.equal(getPageFromPath('/unknown'), 'overview');
+  assert.equal(getPageFromPath('/support'), 'support');
+  assert.equal(getPageFromPath('/privacy'), 'privacy');
+  assert.equal(getPageFromPath('/terms'), 'terms');
+  assert.equal(getPageFromPath('/404'), '404');
+  assert.equal(getPageFromPath('/unknown'), '404');
 
   assert.equal(getPathForPage('overview'), '/');
   assert.equal(getPathForPage('marketplace'), '/marketplace');
@@ -123,6 +122,10 @@ test('getPageFromPath and getPathForPage map clean URLs deterministically', () =
   assert.equal(getPathForPage('about'), '/about');
   assert.equal(getPathForPage('requirements'), '/requirements');
   assert.equal(getPathForPage('download'), '/download');
+  assert.equal(getPathForPage('support'), '/support');
+  assert.equal(getPathForPage('privacy'), '/privacy');
+  assert.equal(getPathForPage('terms'), '/terms');
+  assert.equal(getPathForPage('404'), '/404');
 
   assert.equal(getPageFromPath('/deguos/', '/deguos'), 'overview');
   assert.equal(getPageFromPath('/deguos/marketplace', '/deguos'), 'marketplace');
@@ -132,12 +135,14 @@ test('getPageFromPath and getPathForPage map clean URLs deterministically', () =
   assert.equal(getPageFromPath('/deguos/blog/palestine', '/deguos'), 'blog-palestine');
   assert.equal(getPageFromPath('/deguos/communities', '/deguos'), 'communities');
   assert.equal(getPageFromPath('/deguos/requirements/', '/deguos'), 'requirements');
+  assert.equal(getPageFromPath('/deguos/support', '/deguos'), 'support');
   assert.equal(getPathForPage('overview', '/deguos'), '/deguos/');
   assert.equal(getPathForPage('blog-release-26-12', '/deguos'), '/deguos/blog/release/26.12');
   assert.equal(getPathForPage('blog-how-to-install', '/deguos'), '/deguos/blog/how-to-install');
   assert.equal(getPathForPage('blog-palestine', '/deguos'), '/deguos/blog/palestine');
   assert.equal(getPathForPage('communities', '/deguos'), '/deguos/communities');
   assert.equal(getPathForPage('download', '/deguos'), '/deguos/download');
+  assert.equal(getPathForPage('support', '/deguos'), '/deguos/support');
 });
 
 test('DeguOS data contains zero forbidden brand terms', () => {

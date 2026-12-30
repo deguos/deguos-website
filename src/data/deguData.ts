@@ -15,7 +15,7 @@ export interface MarketplaceApp {
   featured?: boolean;
 }
 
-export type EditionId = 'workstation' | 'studio' | 'minimal';
+export type EditionId = 'desktop' | 'studio' | 'minimal';
 export type TargetId = 'x86_64' | 'arm64';
 export type MirrorId = 'global' | 'na' | 'eu' | 'ap';
 
@@ -246,9 +246,9 @@ export const MARKETPLACE_APPS: MarketplaceApp[] = [
 
 export const OS_EDITIONS: OsEdition[] = [
   {
-    id: 'workstation',
-    name: 'DeguOS Workstation',
-    shortLabel: 'Workstation',
+    id: 'desktop',
+    name: 'DeguOS Desktop',
+    shortLabel: 'Desktop',
     summary: 'Complete daily-driver desktop with the Degu Glass shell, Lumen Browser, and hardware driver suite.',
     baseSizeGB: 1.84,
     kernel: 'Linux 6.14 LTS-Degu',
@@ -495,6 +495,13 @@ export const ABOUT_SECTIONS: AboutSectionBlock[] = [
     body: [
       'Looking back at the scholarship, governance, and global unity achieved by historic Muslim empires, our long-term vision is to help inspire and build our own sovereign empire grounded in shared values, independence, and dignity.',
       'Our mission is to unite the entire world into one empire with Islam as the default religion—bringing diverse communities together through knowledge, ethical technology, self-reliance, and mutual purpose rather than division and external control.',
+    ],
+  },
+  {
+    id: 'member-discounts',
+    heading: 'Member & Impact Discounts',
+    body: [
+      'Member & Impact Discounts: UIK members get up to 60–70% off in Pakistan; UIN and MIN members get up to 13–40% off worldwide. Organizations donating 30% or more of their profits to Palestine can qualify for up to 80-100% off.',
     ],
   },
   {

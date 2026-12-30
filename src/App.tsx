@@ -8,6 +8,10 @@ import { Header, SectionId } from './components/Header';
 import { HeroOverview } from './components/HeroOverview';
 import { MarketplaceSection } from './components/MarketplaceSection';
 import { RequirementsSection } from './components/RequirementsSection';
+import { SupportSection } from './components/SupportSection';
+import { PrivacySection } from './components/PrivacySection';
+import { TermsSection } from './components/TermsSection';
+import { NotFoundSection } from './components/NotFoundSection';
 import {
   CALAMARES_INSTALL_STEPS,
   INSTALL_FAQS,
@@ -80,6 +84,30 @@ const PAGE_META: Record<SectionId, { title: string; description: string; ogType:
     title: 'Download — DeguOS 26.12',
     description:
       'Configure and download DeguOS 26.12 ISO images with verified SHA-256 checksums and global mirrors.',
+    ogType: 'website',
+  },
+  support: {
+    title: 'Support — DeguOS 26.12',
+    description:
+      'Our support is paid. Visit the Marketplace to select the support service as you need.',
+    ogType: 'website',
+  },
+  privacy: {
+    title: 'Privacy Policy — DeguOS 26.12',
+    description:
+      'DeguOS privacy policy: zero telemetry, local-first architecture, and absolute data sovereignty.',
+    ogType: 'website',
+  },
+  terms: {
+    title: 'Terms & Conditions — DeguOS 26.12',
+    description:
+      'DeguOS terms and conditions, freemium licensing, member & impact discounts, and usage guidelines.',
+    ogType: 'website',
+  },
+  '404': {
+    title: 'Page Not Found — DeguOS 26.12',
+    description:
+      'The requested page could not be found. Return to Overview or Marketplace.',
     ogType: 'website',
   },
 };
@@ -338,6 +366,10 @@ export default function App() {
             onClearBundle={() => setBundleIds([])}
           />
         )}
+        {activePage === 'support' && <SupportSection onNavigate={handleNavigate} />}
+        {activePage === 'privacy' && <PrivacySection onNavigate={handleNavigate} />}
+        {activePage === 'terms' && <TermsSection onNavigate={handleNavigate} />}
+        {activePage === '404' && <NotFoundSection onNavigate={handleNavigate} />}
       </main>
       <Footer onNavigate={handleNavigate} />
     </div>

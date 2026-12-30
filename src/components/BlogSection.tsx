@@ -27,14 +27,21 @@ import {
 import { PERFORMANCE_METRICS, SYSTEM_REQUIREMENTS } from '../data/deguData';
 import { getPathForPage } from '../utils/deguLogic';
 import { SectionId } from './Header';
+import { OptimizedImage } from './OptimizedImage';
 
 interface BlogSectionProps {
   mode: 'index' | 'release-26-12' | 'how-to-install' | 'palestine';
   onNavigate: (page: SectionId) => void;
 }
 
-function resolveAsset(path: string): string {
-  return `${import.meta.env.BASE_URL}${path.replace(/^\//, '')}`;
+function getAssetDimensions(path: string): { width: number; height: number } {
+  if (path.includes('kde-plasma-')) {
+    return { width: 1920, height: 1080 };
+  }
+  if (path.includes('dpflag_b4d9b46e')) {
+    return { width: 1408, height: 704 };
+  }
+  return { width: 1280, height: 720 };
 }
 
 export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
@@ -68,9 +75,13 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
                     }}
                     className="block lg:col-span-6 overflow-hidden bg-[#10141F]"
                   >
-                    <img
-                      src={resolveAsset(leadPost.coverImage)}
+                    <OptimizedImage
+                      src={leadPost.coverImage}
                       alt={leadPost.coverAlt}
+                      {...getAssetDimensions(leadPost.coverImage)}
+                      loading="eager"
+                      decoding="sync"
+                      fetchPriority="high"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover aspect-[16/9]"
                     />
@@ -146,9 +157,12 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
                         morePosts.length === 1 ? 'lg:col-span-5' : ''
                       }`}
                     >
-                      <img
-                        src={resolveAsset(post.coverImage)}
+                      <OptimizedImage
+                        src={post.coverImage}
                         alt={post.coverAlt}
+                        {...getAssetDimensions(post.coverImage)}
+                        loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="h-full w-full object-cover aspect-[16/9]"
                       />
@@ -511,9 +525,13 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
                     </div>
 
                     <figure className="bg-[#080B11]">
-                      <img
-                        src={resolveAsset(step.imageSrc)}
+                      <OptimizedImage
+                        src={step.imageSrc}
                         alt={step.imageAlt}
+                        {...getAssetDimensions(step.imageSrc)}
+                        loading={step.stepNumber === 1 ? 'eager' : 'lazy'}
+                        decoding="async"
+                        fetchPriority={step.stepNumber === 1 ? 'high' : undefined}
                         referrerPolicy="no-referrer"
                         className="w-full object-cover aspect-[16/9]"
                       />
@@ -709,9 +727,14 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
             </header>
 
             <figure className="mt-8 overflow-hidden rounded-2xl border border-white/10 bg-[#0D1018]">
-              <img
+              <OptimizedImage
                 src="/assets/aistudio/dpflag_b4d9b46e.jpeg"
                 alt="Palestinian flag featuring the embroidered DeguOS logo and wordmark"
+                width={1408}
+                height={704}
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
                 className="block h-auto w-full object-cover"
               />
             </figure>
@@ -906,15 +929,19 @@ export function BlogSection({ mode, onNavigate }: BlogSectionProps) {
             </p>
 
             <div className="mt-8 space-y-10">
-              {KDE_PLASMA_FIGURES.map((item) => (
+              {KDE_PLASMA_FIGURES.map((item, idx) => (
                 <figure
                   key={item.title}
                   className="overflow-hidden rounded-2xl border border-white/10 bg-[#0D1018]"
                 >
                   <div className="bg-[#10141F]">
-                    <img
-                      src={resolveAsset(item.imageSrc)}
+                    <OptimizedImage
+                      src={item.imageSrc}
                       alt={item.imageAlt}
+                      {...getAssetDimensions(item.imageSrc)}
+                      loading={idx === 0 ? 'eager' : 'lazy'}
+                      decoding="async"
+                      fetchPriority={idx === 0 ? 'high' : undefined}
                       referrerPolicy="no-referrer"
                       className="w-full object-cover aspect-[16/9]"
                     />

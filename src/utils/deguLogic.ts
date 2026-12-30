@@ -67,8 +67,8 @@ export function buildBundleSummary(bundleIds: string[], apps: MarketplaceApp[]) 
 }
 
 const ISO_CHECKSUMS: Record<`${EditionId}-${TargetId}`, string> = {
-  'workstation-x86_64': 'f4a8d91c7b3e025a64d19c8e2b7a05f31d6c4e8a9b2f017c3d5e6a8b9c0d1e2f',
-  'workstation-arm64': '2c9e4b1a7d8f036c51e28a9b4d7c06f18e3a5b7c9d0e1f2a3b4c5d6e7f8a9b0c',
+  'desktop-x86_64': 'f4a8d91c7b3e025a64d19c8e2b7a05f31d6c4e8a9b2f017c3d5e6a8b9c0d1e2f',
+  'desktop-arm64': '2c9e4b1a7d8f036c51e28a9b4d7c06f18e3a5b7c9d0e1f2a3b4c5d6e7f8a9b0c',
   'studio-x86_64': '7e1d3f5a9c0b248e63a19c7d5b8e04f29a1c3d5e7f9b0a2c4e6d8f0a1b3c5e7d',
   'studio-arm64': '9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f9a0b',
   'minimal-x86_64': '4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c',
@@ -99,26 +99,7 @@ export function getIsoArtifact(
   };
 }
 
-export function buildManifestText(artifact: IsoArtifact, bundleCommand: string): string {
-  return [
-    `DeguOS ${DEGU_RELEASE_VERSION} Verified Release Manifest`,
-    `==============================================`,
-    `Edition:        ${artifact.editionName}`,
-    `Target:         ${artifact.targetLabel}`,
-    `ISO Filename:   ${artifact.filename}`,
-    `Image Size:     ${artifact.sizeGB}`,
-    `Mirror:         ${artifact.mirrorLabel}`,
-    `Download URL:   ${artifact.mirrorUrl}`,
-    `SHA-256:        ${artifact.sha256}`,
-    ``,
-    `Verify integrity after download:`,
-    `  sha256sum ${artifact.filename}`,
-    ``,
-    `Post-install Marketplace bundle command:`,
-    `  ${bundleCommand}`,
-    ``,
-  ].join('\n');
-}
+
 
 export function containsForbiddenBrandTerms(text: string): boolean {
   return /\barch\b|pearos/i.test(text);
@@ -134,7 +115,11 @@ export type PageRoute =
   | 'communities'
   | 'about'
   | 'requirements'
-  | 'download';
+  | 'download'
+  | 'support'
+  | 'privacy'
+  | 'terms'
+  | '404';
 
 function getRuntimeBasePath(): string {
   const envBase =
@@ -153,6 +138,8 @@ export function getPageFromPath(pathname: string, basePath = getRuntimeBasePath(
     cleanBase && pathname.startsWith(cleanBase) ? pathname.slice(cleanBase.length) : pathname;
   const normalized = withoutBase.replace(/\/+$/, '') || '/';
   switch (normalized) {
+    case '/':
+      return 'overview';
     case '/marketplace':
       return 'marketplace';
     case '/blog':
@@ -171,8 +158,16 @@ export function getPageFromPath(pathname: string, basePath = getRuntimeBasePath(
       return 'requirements';
     case '/download':
       return 'download';
+    case '/support':
+      return 'support';
+    case '/privacy':
+      return 'privacy';
+    case '/terms':
+      return 'terms';
+    case '/404':
+      return '404';
     default:
-      return 'overview';
+      return '404';
   }
 }
 
@@ -197,6 +192,14 @@ export function getPathForPage(page: PageRoute, basePath = getRuntimeBasePath())
       return `${cleanBase}/requirements`;
     case 'download':
       return `${cleanBase}/download`;
+    case 'support':
+      return `${cleanBase}/support`;
+    case 'privacy':
+      return `${cleanBase}/privacy`;
+    case 'terms':
+      return `${cleanBase}/terms`;
+    case '404':
+      return `${cleanBase}/404`;
     default:
       return cleanBase ? `${cleanBase}/` : '/';
   }

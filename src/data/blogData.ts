@@ -258,7 +258,7 @@ export const RELEASE_FAQS: FaqItem[] = [
   {
     question: 'Can I use DeguOS with any desktop flavour or workflow?',
     answer:
-      'Yes. You can download Workstation, Creator Studio, or Minimal Core editions for 64-bit amd64 or arm64 hardware, and customize KDE Plasma panels, docks, themes, and shortcuts to match any workflow.',
+      'Yes. You can download Desktop, Creator Studio, or Minimal Core editions for 64-bit amd64 or arm64 hardware, and customize KDE Plasma panels, docks, themes, and shortcuts to match any workflow.',
   },
   {
     question: 'What are the minimum and recommended requirements for DeguOS 26.12?',

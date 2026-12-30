@@ -71,6 +71,17 @@
     <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg?v=2" />
     <link rel="icon" type="image/png" sizes="32x32" href="%BASE_URL%favicon-32x32.png?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="%BASE_URL%apple-touch-icon.png?v=2" />
+    <script>
+      if (location.pathname === '/' || location.pathname === '%BASE_URL%') {
+        var heroPreload = document.createElement('link');
+        heroPreload.rel = 'preload';
+        heroPreload.as = 'image';
+        heroPreload.type = 'image/webp';
+        heroPreload.href = '%BASE_URL%src/assets/images/kde-plasma-desktop.webp';
+        heroPreload.setAttribute('fetchpriority', 'high');
+        document.head.appendChild(heroPreload);
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

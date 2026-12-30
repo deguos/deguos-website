@@ -29,6 +29,9 @@ export function Footer({ onNavigate }: FooterProps) {
               { id: 'about', label: 'About' },
               { id: 'requirements', label: 'Requirements' },
               { id: 'download', label: 'Download' },
+              { id: 'support', label: 'Support' },
+              { id: 'privacy', label: 'Privacy' },
+              { id: 'terms', label: 'Terms' },
             ] as { id: SectionId; label: string }[]
           ).map((item) => (
             <a
